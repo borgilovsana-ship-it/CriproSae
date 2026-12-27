@@ -1,16 +1,233 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#ffffff" />
-  <title>CriproSae</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <title>CriproSae — Wallet Simulator</title>
   <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b10;
+      --surface: #121620;
+      --surface-2: #1a202c;
+      --line: rgba(255,255,255,.085);
+      --text: #f5f7fb;
+      --muted: #8d96a8;
+      --accent: #b7f36b;
+      --accent-ink: #17200c;
+      --radius: 22px;
+      /* Shared spring token pairs documented by DesignBookmark. */
+      --spring-follow: 900 50;
+      --spring-settle: 280 22;
+      --spring-pop: 520 16;
+    }
     * { box-sizing: border-box; }
-    html, body { width: 100%; min-height: 100%; margin: 0; background: #fff; }
-    body { min-height: 100vh; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); }
+    body {
+      min-height: 100svh; color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(ellipse at 50% -18%, rgba(183,243,107,.10), transparent 46%), var(--bg);
+      overflow-x: hidden;
+    }
+    button { font: inherit; }
+    .app { width: min(100% - 36px, 480px); margin: 0 auto; padding: 28px 0 150px; }
+    .topline { display:flex; align-items:center; justify-content:space-between; margin-bottom:30px; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:17px; font-weight:750; letter-spacing:-.5px; }
+    .brand-mark { width:34px; height:34px; display:grid; place-items:center; border-radius:12px; color:var(--accent-ink); background:var(--accent); font-weight:900; }
+    .network { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:12px; padding:9px 12px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.025); }
+    .network i { width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 12px rgba(183,243,107,.65); }
+    .eyebrow { color:var(--muted); font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+    .balance-card { margin-top:12px; padding:24px; border:1px solid rgba(183,243,107,.16); border-radius:var(--radius); background:linear-gradient(145deg, rgba(183,243,107,.11), rgba(18,22,32,.96) 58%); box-shadow:0 18px 50px rgba(0,0,0,.18); }
+    .balance-head { display:flex; align-items:center; justify-content:space-between; }
+    .hide-balance { border:0; color:var(--muted); background:transparent; padding:6px; cursor:pointer; }
+    .balance { font-size:clamp(34px,10vw,46px); font-weight:760; letter-spacing:-2px; margin:15px 0 8px; }
+    .change { color:var(--accent); font-size:13px; font-weight:650; }
+    .balance-foot { display:flex; justify-content:space-between; align-items:center; margin-top:24px; color:var(--muted); font-size:12px; }
+    .actions { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0 30px; }
+    .action { display:flex; flex-direction:column; align-items:center; gap:9px; padding:15px 8px; border:1px solid var(--line); border-radius:18px; color:var(--text); background:var(--surface); cursor:pointer; }
+    .action-icon { width:38px; height:38px; display:grid; place-items:center; border-radius:13px; background:var(--surface-2); color:var(--accent); }
+    .action span:last-child { font-size:12px; font-weight:600; }
+    .section-title { display:flex; align-items:center; justify-content:space-between; margin:0 2px 14px; }
+    .section-title h2 { margin:0; font-size:17px; letter-spacing:-.4px; }
+    .section-title a { color:var(--accent); font-size:12px; text-decoration:none; }
+    .asset-list { border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--surface); }
+    .asset { display:flex; align-items:center; gap:12px; padding:15px; border-bottom:1px solid var(--line); }
+    .asset:last-child { border-bottom:0; }
+    .coin { width:40px; height:40px; flex:none; display:grid; place-items:center; border-radius:50%; font-weight:800; background:#252c3b; }
+    .coin.btc { color:#ffbf69; } .coin.eth { color:#b9b8ff; } .coin.sol { color:#a5f4ce; }
+    .asset-info { min-width:0; flex:1; } .asset-info b { display:block; font-size:13px; } .asset-info small { display:block; margin-top:4px; color:var(--muted); font-size:11px; }
+    .asset-value { text-align:right; } .asset-value b { display:block; font-size:13px; } .asset-value small { display:block; margin-top:4px; color:var(--muted); font-size:11px; }
+    .dock-wrap { position:fixed; z-index:20; left:0; right:0; bottom:calc(16px + env(safe-area-inset-bottom)); display:flex; justify-content:center; pointer-events:none; padding:0 16px; }
+    .dock { position:relative; width:min(100%, 390px); pointer-events:auto; border:1px solid rgba(255,255,255,.12); border-radius:25px; padding:7px; background:rgba(24,29,40,.88); box-shadow:0 18px 55px rgba(0,0,0,.48); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); }
+    .dock-tabs { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:3px; }
+    .dock-indicator { position:absolute; top:0; bottom:0; left:0; width:25%; border-radius:19px; background:var(--accent); transform:translateX(0); pointer-events:none; }
+    .dock-tab { position:relative; z-index:1; display:flex; min-height:58px; flex-direction:column; justify-content:center; align-items:center; gap:4px; border:0; border-radius:18px; color:#9ba4b5; background:transparent; cursor:pointer; }
+    .dock-tab svg { width:20px; height:20px; }
+    .dock-tab span { font-size:10px; font-weight:650; }
+    .dock-tab[aria-selected="true"] { color:var(--accent-ink); }
+    .dock-tab:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .panel { position:absolute; left:0; right:0; bottom:calc(100% + 12px); padding:19px; border:1px solid rgba(255,255,255,.12); border-radius:24px; background:rgba(20,25,35,.97); box-shadow:0 20px 55px rgba(0,0,0,.45); transform-origin:50% 100%; opacity:0; visibility:hidden; transform:translateY(12px) scale(.96); pointer-events:none; }
+    .panel.open { visibility:visible; pointer-events:auto; }
+    .panel h3 { margin:0 0 5px; font-size:17px; }
+    .panel p { margin:0; color:var(--muted); font-size:12px; line-height:1.55; }
+    .panel-links { display:grid; gap:8px; margin-top:15px; }
+    .panel-link { display:flex; justify-content:space-between; align-items:center; padding:12px 13px; border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.035); color:var(--text); font-size:12px; }
+    .panel-link span:last-child { color:var(--muted); }
+    .ground { position:fixed; inset:0; pointer-events:none; }
+    @media (max-width:380px) { .app { width:calc(100% - 28px); padding-top:20px; } .balance-card { padding:20px; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+    }
   </style>
 </head>
 <body>
+  <main class="app">
+    <header class="topline">
+      <div class="brand"><span class="brand-mark">C</span> CriproSae</div>
+      <div class="network"><i></i> Simulator mode</div>
+    </header>
+
+    <div class="eyebrow">Total portfolio</div>
+    <section class="balance-card" aria-label="Portfolio overview">
+      <div class="balance-head"><span class="eyebrow">Demo balance</span><button class="hide-balance" id="toggle-balance" aria-label="Hide balance" aria-pressed="false">◉</button></div>
+      <div class="balance" id="balance">$24,680.52</div>
+      <div class="change">↗ +5.82% <span style="color:var(--muted);font-weight:450"> this month</span></div>
+      <div class="balance-foot"><span>Virtual assets</span><span>Updated just now</span></div>
+    </section>
+
+    <div class="actions" aria-label="Wallet actions">
+      <button class="action" data-action="Receive"><span class="action-icon">↓</span><span>Receive</span></button>
+      <button class="action" data-action="Send"><span class="action-icon">↑</span><span>Send</span></button>
+      <button class="action" data-action="Swap"><span class="action-icon">⇄</span><span>Swap</span></button>
+    </div>
+
+    <div class="section-title"><h2>Your assets</h2><a href="#assets" id="all-assets">View all</a></div>
+    <section class="asset-list" id="assets" aria-label="Your virtual assets">
+      <div class="asset"><div class="coin btc">₿</div><div class="asset-info"><b>Bitcoin</b><small>BTC · 0.2841 BTC</small></div><div class="asset-value"><b>$18,420.18</b><small>+2.4%</small></div></div>
+      <div class="asset"><div class="coin eth">◆</div><div class="asset-info"><b>Ethereum</b><small>ETH · 1.842 ETH</small></div><div class="asset-value"><b>$4,920.24</b><small>+4.1%</small></div></div>
+      <div class="asset"><div class="coin sol">◎</div><div class="asset-info"><b>Solana</b><small>SOL · 8.25 SOL</small></div><div class="asset-value"><b>$1,340.10</b><small>+8.7%</small></div></div>
+    </section>
+  </main>
+
+  <div class="ground" id="ground"></div>
+  <div class="dock-wrap">
+    <nav class="dock" id="dock" aria-label="Main navigation">
+      <section class="panel" id="dock-panel" aria-live="polite">
+        <h3 id="panel-title">Wallet overview</h3>
+        <p id="panel-copy">Your simulated crypto portfolio at a glance.</p>
+        <div class="panel-links" id="panel-links"></div>
+      </section>
+      <div class="dock-tabs" id="tabs">
+        <div class="dock-indicator" id="indicator"></div>
+        <button class="dock-tab" role="tab" aria-selected="true" data-tab="0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M7 6V4h10v2M16 14h2"/></svg><span>Wallet</span>
+        </button>
+        <button class="dock-tab" role="tab" aria-selected="false" data-tab="1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><span>Explore</span>
+        </button>
+        <button class="dock-tab" role="tab" aria-selected="false" data-tab="2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 5-7"/></svg><span>Activity</span>
+        </button>
+        <button class="dock-tab" role="tab" aria-selected="false" data-tab="3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.5 3.1-5.3 7-5.3s6.3 1.8 7 5.3"/></svg><span>Profile</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (() => {
+      const tabs = [...document.querySelectorAll('.dock-tab')];
+      const indicator = document.getElementById('indicator');
+      const panel = document.getElementById('dock-panel');
+      const title = document.getElementById('panel-title');
+      const copy = document.getElementById('panel-copy');
+      const links = document.getElementById('panel-links');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const SPRINGS = { follow: [900, 50], settle: [280, 22], pop: [520, 16] };
+      const content = [
+        ['Wallet overview', 'Your simulated crypto portfolio at a glance.', ['Portfolio balance|$24,680.52', 'Assets|3 virtual assets', 'Monthly change|+5.82%']],
+        ['Explore assets', 'Discover sample assets in the CriproSae simulator.', ['Bitcoin|BTC', 'Ethereum|ETH', 'Solana|SOL']],
+        ['Recent activity', 'A preview of activity in your virtual wallet.', ['Received Bitcoin|Today · 09:42', 'Swap ETH to SOL|Yesterday', 'Demo deposit|Dec 21']],
+        ['Your profile', 'Your local simulator profile and preferences.', ['Account type|Demo', 'Network|Simulation', 'Security|Local preview']]
+      ];
+      let selected = 0, raf = 0, x = 0, v = 0, target = 0;
+      const stiffness = SPRINGS.pop[0], damping = SPRINGS.pop[1];
+      const setPanel = (index, open) => {
+        const item = content[index];
+        title.textContent = item[0]; copy.textContent = item[1];
+        links.innerHTML = '';
+        item[2].forEach(entry => {
+          const [name, value] = entry.split('|');
+          const row = document.createElement('div');
+          row.className = 'panel-link';
+          const a = document.createElement('span'); a.textContent = name;
+          const b = document.createElement('span'); b.textContent = value;
+          row.append(a,b); links.append(row);
+        });
+        panel.classList.toggle('open', open);
+        animatePanel(open);
+      };
+      function animatePanel(open) {
+        if (reduce.matches) { panel.style.opacity = open ? '1' : '0'; panel.style.transform = open ? 'none' : 'translateY(0)'; return; }
+        panel.style.transition = 'opacity 180ms ease, transform 420ms cubic-bezier(.2,.85,.2,1)';
+        panel.style.opacity = open ? '1' : '0';
+        panel.style.transform = open ? 'translateY(0) scale(1)' : 'translateY(12px) scale(.96)';
+      }
+      function springTo(next) {
+        target = next;
+        if (reduce.matches) { x = target; v = 0; indicator.style.transform = 'translateX(' + x + '%)'; return; }
+        if (raf) cancelAnimationFrame(raf);
+        let last = performance.now();
+        const tick = now => {
+          const dt = Math.min((now-last)/1000, .032); last = now;
+          const force = -stiffness * (x-target);
+          const drag = -damping * v;
+          v += (force+drag)*dt; x += v*dt;
+          indicator.style.transform = 'translateX(' + x + '%) scaleX(' + (1 + Math.min(Math.abs(v)*.0015,.18)) + ')';
+          if (Math.abs(target-x) > .05 || Math.abs(v) > .05) raf = requestAnimationFrame(tick);
+          else { x=target; v=0; indicator.style.transform='translateX('+x+'%)'; raf=0; }
+        };
+        raf = requestAnimationFrame(tick);
+      }
+      function select(index, togglePanel = true) {
+        const same = selected === index;
+        selected = index;
+        tabs.forEach((tab,i) => tab.setAttribute('aria-selected', String(i===index)));
+        springTo(index*100);
+        setPanel(index, togglePanel ? !(same && panel.classList.contains('open')) : false);
+      }
+      tabs.forEach((tab,i) => {
+        tab.addEventListener('click', () => select(i));
+        tab.addEventListener('keydown', e => {
+          let next = null;
+          if (e.key === 'ArrowRight') next=(i+1)%tabs.length;
+          if (e.key === 'ArrowLeft') next=(i+tabs.length-1)%tabs.length;
+          if (next !== null) { e.preventDefault(); tabs[next].focus(); select(next); }
+          if (e.key === 'Escape') { panel.classList.remove('open'); animatePanel(false); }
+        });
+      });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('#dock')) { panel.classList.remove('open'); animatePanel(false); }
+      });
+      document.querySelectorAll('[data-action]').forEach(button => button.addEventListener('click', () => {
+        title.textContent = button.dataset.action + ' — demo';
+        copy.textContent = 'This is a visual wallet simulator. No real transaction will be made.';
+        links.innerHTML = '';
+        panel.classList.add('open'); animatePanel(true);
+      }));
+      document.getElementById('toggle-balance').addEventListener('click', e => {
+        const hidden = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+        e.currentTarget.setAttribute('aria-pressed', String(hidden));
+        e.currentTarget.setAttribute('aria-label', hidden ? 'Show balance' : 'Hide balance');
+        document.getElementById('balance').textContent = hidden ? '••••••••' : '$24,680.52';
+      });
+      reduce.addEventListener?.('change', () => {
+        if (reduce.matches) { if (raf) cancelAnimationFrame(raf); raf=0; x=target; v=0; indicator.style.transform='translateX('+x+'%)'; }
+      });
+      setPanel(0,false);
+    })();
+  </script>
 </body>
 </html>
