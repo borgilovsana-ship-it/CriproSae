@@ -105,6 +105,16 @@
     body.anim-min *, body.anim-min *::before, body.anim-min *::after { transition-duration:.08s!important; animation-duration:.08s!important; }
     body.anim-max *, body.anim-max *::before, body.anim-max *::after { transition-duration:.65s!important; animation-duration:.65s!important; }
 
+    .security-detail { position:absolute; z-index:4; inset:0; display:none; flex-direction:column; min-height:0; overflow-x:hidden; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior-y:contain; background:#fff; padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom)); }
+    .security-detail.open { display:flex; }
+    .security-detail > * { flex-shrink:0; }
+    .security-card { margin-bottom:13px; padding:16px; border-radius:19px; background:#f1f2f4; }
+    .security-card-title { margin:0 0 7px; font-size:15px; font-weight:750; }
+    .security-card-copy { margin:0; color:#777d87; font-size:12px; line-height:1.5; }
+    .security-action { width:100%; min-height:43px; margin-top:12px; padding:0 13px; border:1px solid #e1e3e7; border-radius:12px; background:#fff; color:#252932; text-align:left; font:600 13px inherit; }
+    .security-action.danger { color:#b42318; }
+    .security-status { min-height:18px; margin:4px 2px 0; color:#777d87; font-size:12px; line-height:1.45; }
+
     /* Profile, chats and transaction history */
     .section-screen { position:fixed; z-index:50; inset:0; width:100%; min-width:0; display:none; flex-direction:column; align-items:stretch; overflow:hidden; background:#fff; color:#17191d; padding:calc(18px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom)); }
     body.section-open .section-screen { display:flex; }
@@ -257,6 +267,31 @@
         </div>
       </div>
       <p class="preferences-note" id="preferencesStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div class="security-detail" id="securityDetail" aria-hidden="true">
+      <div class="preferences-head">
+        <button class="preferences-back" id="securityBack" type="button" aria-label="Назад">‹</button>
+        <h2 class="preferences-title">Безопасность и конфиденциальность</h2>
+      </div>
+      <p class="preferences-intro">Управляйте доступом к аккаунту и настройками защиты.</p>
+      <div class="security-card">
+        <h3 class="security-card-title">Заблокированные аккаунты</h3>
+        <p class="security-card-copy" id="blockedAccountsCopy">Здесь будут отображаться аккаунты, которые вы заблокировали.</p>
+      </div>
+      <div class="security-card">
+        <h3 class="security-card-title">Способы входа</h3>
+        <p class="security-card-copy">Управление способами входа появится после подключения системы авторизации.</p>
+      </div>
+      <div class="security-card">
+        <h3 class="security-card-title">Фраза восстановления</h3>
+        <p class="security-card-copy">Храните фразу в секрете. Она пока не создана: функция восстановления будет доступна после подключения защищённого хранилища.</p>
+      </div>
+      <div class="security-card">
+        <h3 class="security-card-title">Сброс приложения</h3>
+        <p class="security-card-copy">Сбросит сохранённые на этом устройстве настройки приложения. Данные аккаунта не затрагиваются.</p>
+        <button class="security-action danger" id="resetAppButton" type="button">Сбросить настройки приложения</button>
+      </div>
+      <p class="security-status" id="securityStatus" role="status" aria-live="polite"></p>
     </div>
   </section>
 
@@ -461,6 +496,31 @@
         settingsStatus.textContent = '';
         settingsSearch.value = '';
       });
+      const securityDetail = document.getElementById('securityDetail');
+      const securityStatus = document.getElementById('securityStatus');
+      function openSecurity() {
+        preferencesDetail.classList.remove('open');
+        preferencesDetail.setAttribute('aria-hidden','true');
+        securityDetail.classList.add('open');
+        securityDetail.setAttribute('aria-hidden','false');
+        securityStatus.textContent = '';
+      }
+      function closeSecurity() {
+        securityDetail.classList.remove('open');
+        securityDetail.setAttribute('aria-hidden','true');
+      }
+      document.getElementById('securityBack').addEventListener('click', closeSecurity);
+      document.getElementById('resetAppButton').addEventListener('click', () => {
+        const confirmed = window.confirm('Сбросить сохранённые настройки приложения на этом устройстве? Данные аккаунта не будут удалены.');
+        if (!confirmed) return;
+        try { localStorage.removeItem('criprosae-preferences'); } catch (error) {}
+        preferences = { ...preferenceDefaults };
+        refreshPreferences();
+        settingsSearch.value = '';
+        settingsScreen.querySelectorAll('[data-setting]').forEach(item => { item.hidden = false; });
+        securityStatus.textContent = 'Настройки сброшены. Остальные данные аккаунта не затронуты.';
+      });
+
       const preferencesDetail = document.getElementById('preferencesDetail');
       const preferencesStatus = document.getElementById('preferencesStatus');
       const preferenceDefaults = { language:'ru', currency:'USD', notifications:true, animation:'standard' };
@@ -513,6 +573,10 @@
         item.addEventListener('click', () => {
           if (item.dataset.setting === 'Параметры') {
             openPreferences();
+            return;
+          }
+          if (item.dataset.setting === 'Безопасность и конфиденциальность') {
+            openSecurity();
             return;
           }
           settingsStatus.textContent = item.dataset.setting + ' — раздел будет подключён отдельно';
