@@ -38,12 +38,11 @@
     <div class="command" id="command" aria-label="Поиск CriproSae">
       <button class="command-trigger" id="commandTrigger" type="button" aria-expanded="false" aria-controls="commandField">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
-        <span>Поиск</span><span class="command-keys" aria-hidden="true"><span class="command-key" id="commandMod">Ctrl</span><span class="command-key">K</span></span>
+        <span>Поиск</span>
       </button>
       <div class="command-field" id="commandField" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
         <input id="commandInput" type="search" placeholder="Поиск в CriproSae…" aria-label="Поиск в CriproSae">
-        <span class="command-esc">Esc</span>
       </div>
     </div>
     <div class="command-status" id="commandStatus" role="status" aria-live="polite"></div>
@@ -77,10 +76,7 @@
       const trigger = document.getElementById('commandTrigger');
       const field = document.getElementById('commandField');
       const input = document.getElementById('commandInput');
-      const mod = document.getElementById('commandMod');
       const status = document.getElementById('commandStatus');
-      const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
-      mod.textContent = isMac ? '⌘' : 'Ctrl';
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
       const closedWidth = 118;
       let open = false, width = closedWidth, velocity = 0, raf = 0;
@@ -112,7 +108,6 @@
       }
       trigger.addEventListener('click', () => setOpen(true));
       input.addEventListener('keydown', event => {
-        if (event.key === 'Escape') { event.preventDefault(); setOpen(false); }
         if (event.key === 'Enter' && input.value.trim()) {
           status.textContent = 'Поиск пока не подключён';
           input.blur();
@@ -120,13 +115,6 @@
       });
       document.addEventListener('pointerdown', event => {
         if (open && !root.contains(event.target)) setOpen(false);
-      });
-      window.addEventListener('keydown', event => {
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-          event.preventDefault();
-          if (!open) setOpen(true); else input.focus();
-        }
-        if (event.key === 'Escape' && open) setOpen(false);
       });
       window.addEventListener('resize', () => { if (open) root.style.width = expandedWidth() + 'px'; });
       reduce.addEventListener?.('change', () => {
