@@ -53,30 +53,30 @@
     .tab:focus-visible,.command-trigger:focus-visible { outline:2px solid #8a8f98; outline-offset:3px; }
 
     /* Settings screen */
-    .settings-screen { position:fixed; z-index:40; inset:0; display:none; flex-direction:column; overflow:hidden; background:#000; color:#f3f3f3; padding:calc(18px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom)); }
+    .settings-screen { position:fixed; z-index:40; inset:0; display:none; flex-direction:column; overflow:hidden; background:#fff; color:#17191d; padding:calc(18px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom)); transform:translateY(0); transition:transform .28s cubic-bezier(.2,.8,.2,1); will-change:transform; }
     body.settings-open .settings-screen { display:flex; }
     body.settings-open { overflow:hidden; }
-    .settings-handle { width:64px; height:5px; flex:none; margin:0 auto 18px; padding:0; border:0; border-radius:8px; background:#777; cursor:pointer; }
+    .settings-handle { width:64px; height:5px; flex:none; margin:0 auto 18px; padding:0; border:0; border-radius:8px; background:#b8bbc1; cursor:grab; touch-action:none; }
     .settings-scroll { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:0 18px 28px; scrollbar-width:none; }
     .settings-scroll::-webkit-scrollbar { display:none; }
     .settings-title { margin:0 0 16px; font-size:30px; line-height:1.2; letter-spacing:-.7px; font-weight:750; }
-    .settings-search { height:58px; display:flex; align-items:center; gap:12px; padding:0 20px; margin-bottom:52px; border-radius:32px; background:#202020; color:#a5a5a5; }
+    .settings-search { height:58px; display:flex; align-items:center; gap:12px; padding:0 20px; margin-bottom:52px; border-radius:32px; background:#f0f1f3; color:#777d87; }
     .settings-search svg { width:26px; height:26px; flex:none; }
-    .settings-search input { width:100%; min-width:0; border:0; outline:0; background:transparent; color:#f3f3f3; font:500 17px inherit; font-size:17px; }
-    .settings-search input::placeholder { color:#777; }
-    .settings-profile { width:100%; min-height:118px; display:flex; align-items:center; gap:18px; padding:16px 22px; margin-bottom:52px; border:0; border-radius:34px; background:#151515; color:#f3f3f3; text-align:left; }
+    .settings-search input { width:100%; min-width:0; border:0; outline:0; background:transparent; color:#17191d; font:500 17px inherit; font-size:17px; }
+    .settings-search input::placeholder { color:#9297a0; }
+    .settings-profile { width:100%; min-height:118px; display:flex; align-items:center; gap:18px; padding:16px 22px; margin-bottom:52px; border:0; border-radius:34px; background:#f1f2f4; color:#17191d; text-align:left; }
     .settings-avatar { width:74px; height:74px; flex:none; display:grid; place-items:center; border-radius:50%; background:#8b6ee8; color:#fff; font-size:34px; }
     .settings-profile-name { flex:1; font-size:23px; font-weight:750; }
     .settings-chevron { width:24px; height:24px; flex:none; color:#aaa; }
-    .settings-group { overflow:hidden; margin-bottom:52px; border-radius:32px; background:#151515; }
-    .settings-row { width:100%; min-height:96px; display:flex; align-items:center; gap:22px; padding:0 24px 0 38px; border:0; border-bottom:1px solid #292929; background:transparent; color:#e7e7e7; text-align:left; font:400 19px inherit; font-size:19px; cursor:pointer; }
+    .settings-group { overflow:hidden; margin-bottom:52px; border-radius:32px; .settings-group { overflow:hidden; margin-bottom:52px; border-radius:32px; background:#f1f2f4; }
+    .settings-row { width:100%; min-height:96px; display:flex; align-items:center; gap:22px; padding:0 24px 0 38px; border:0; border-bottom:1px solid #e1e3e7; background:transparent; color:#252932; text-align:left; font:400 19px inherit; font-size:19px; cursor:pointer; }
     .settings-row:last-child { border-bottom:0; }
-    .settings-row:active { background:#202020; }
-    .settings-row-icon { width:25px; height:25px; flex:none; color:#eee; }
+    .settings-row:active { background:#e8e9ec; }
+    .settings-row-icon { width:25px; height:25px; flex:none; color:#454b55; }
     .settings-row-label { min-width:0; flex:1; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
-    .settings-row-value { color:#aaa; white-space:nowrap; }
+    .settings-row-value { color:#777d87; white-space:nowrap; }
     .settings-row .settings-chevron { width:22px; height:22px; }
-    .settings-status { min-height:18px; margin:-36px 8px 26px; color:#aaa; font-size:12px; }
+    .settings-status { min-height:18px; margin:-36px 8px 26px; color:#777d87; font-size:12px; }
     .settings-close { position:absolute; top:calc(14px + env(safe-area-inset-top)); right:16px; width:34px; height:34px; border:0; border-radius:50%; background:#202020; color:#ddd; font-size:21px; display:none; }
     @media (max-width:380px) { .settings-title { font-size:28px; } .settings-row { min-height:84px; padding-left:24px; gap:16px; font-size:17px; } .settings-profile { min-height:104px; } }
 
@@ -202,17 +202,72 @@
       });
 
       const settingsScreen = document.getElementById('settingsScreen');
-      document.getElementById('settingsHandle').addEventListener('click', closeSettings);
+
       const settingsStatus = document.getElementById('settingsStatus');
       const settingsSearch = document.getElementById('settingsSearch');
+      let settingsClosingTimer = 0;
       function closeSettings() {
-        document.body.classList.remove('settings-open');
-        settingsScreen.setAttribute('aria-hidden','true');
+        if (!document.body.classList.contains('settings-open')) return;
+        settingsScreen.style.transition = 'transform .28s cubic-bezier(.2,.8,.2,1)';
+        settingsScreen.style.transform = 'translateY(100%)';
+        clearTimeout(settingsClosingTimer);
+        settingsClosingTimer = setTimeout(() => {
+          document.body.classList.remove('settings-open');
+          settingsScreen.setAttribute('aria-hidden','true');
+          settingsScreen.style.transform = '';
+          settingsScreen.style.transition = '';
+        }, 290);
       }
+      const settingsHandle = document.getElementById('settingsHandle');
+      let dragStartY = 0, dragLastY = 0, dragLastTime = 0, dragVelocity = 0, draggingSettings = false;
+      settingsHandle.addEventListener('pointerdown', event => {
+        if (event.button !== 0 && event.pointerType === 'mouse') return;
+        clearTimeout(settingsClosingTimer);
+        draggingSettings = true;
+        dragStartY = dragLastY = event.clientY;
+        dragLastTime = performance.now();
+        dragVelocity = 0;
+        settingsScreen.style.transition = 'none';
+        settingsHandle.setPointerCapture(event.pointerId);
+      });
+      settingsHandle.addEventListener('pointermove', event => {
+        if (!draggingSettings) return;
+        const now = performance.now();
+        const delta = event.clientY - dragLastY;
+        const total = Math.max(0, event.clientY - dragStartY);
+        const elapsed = Math.max(1, now - dragLastTime);
+        dragVelocity = delta / elapsed;
+        dragLastY = event.clientY;
+        dragLastTime = now;
+        settingsScreen.style.transform = 'translateY(' + total + 'px)';
+      });
+      function finishSettingsDrag() {
+        if (!draggingSettings) return;
+        draggingSettings = false;
+        const moved = Math.max(0, dragLastY - dragStartY);
+        if (moved > 110 || (moved > 35 && dragVelocity > .65)) {
+          closeSettings();
+        } else {
+          settingsScreen.style.transition = 'transform .28s cubic-bezier(.2,.8,.2,1)';
+          settingsScreen.style.transform = 'translateY(0)';
+          setTimeout(() => {
+            if (document.body.classList.contains('settings-open')) {
+              settingsScreen.style.transition = '';
+              settingsScreen.style.transform = '';
+            }
+          }, 300);
+        }
+      }
+      settingsHandle.addEventListener('pointerup', finishSettingsDrag);
+      settingsHandle.addEventListener('pointercancel', finishSettingsDrag);
       document.getElementById('settingsButton').addEventListener('click', () => {
         closeMenu();
+        clearTimeout(settingsClosingTimer);
+        settingsScreen.style.transition = 'none';
+        settingsScreen.style.transform = 'translateY(0)';
         document.body.classList.add('settings-open');
         settingsScreen.setAttribute('aria-hidden','false');
+        requestAnimationFrame(() => { settingsScreen.style.transition = ''; });
         settingsStatus.textContent = '';
         settingsSearch.value = '';
       });
