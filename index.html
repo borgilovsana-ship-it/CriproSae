@@ -11,6 +11,9 @@
     html, body { width:100%; min-height:100%; margin:0; background:var(--bg); }
     body { min-height:100svh; font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
     .command-wrap { position:fixed; z-index:20; top:calc(16px + env(safe-area-inset-top)); left:0; right:0; display:flex; justify-content:center; padding:0 16px; pointer-events:none; }
+    .top-actions { display:flex; align-items:center; justify-content:center; gap:10px; max-width:100%; pointer-events:none; }
+    .avatar-button { width:42px; height:42px; flex:none; display:grid; place-items:center; padding:0; border:1px solid #e8e9ec; border-radius:50%; background:#f2f3f5; color:#555c67; box-shadow:0 5px 22px rgba(20,24,32,.09); cursor:pointer; pointer-events:auto; -webkit-tap-highlight-color:transparent; }
+    .avatar-button svg { width:21px; height:21px; }
     .command { pointer-events:auto; width:118px; max-width:100%; height:42px; overflow:hidden; display:flex; align-items:center; border:1px solid #e8e9ec; border-radius:20px; background:#fff; color:var(--ink); box-shadow:0 5px 22px rgba(20,24,32,.09); transform-origin:center; will-change:width,transform; }
     .command-trigger { height:40px; min-width:118px; padding:0 12px 0 15px; display:flex; align-items:center; gap:10px; border:0; background:transparent; color:inherit; cursor:pointer; font-family:inherit; font-size:13px; font-weight:600; line-height:1; white-space:nowrap; -webkit-tap-highlight-color:transparent; }
     .command-trigger svg,.command-field svg { width:17px; height:17px; flex:none; }
@@ -35,6 +38,7 @@
 </head>
 <body>
   <div class="command-wrap">
+    <div class="top-actions">
     <div class="command" id="command" aria-label="Поиск CriproSae">
       <button class="command-trigger" id="commandTrigger" type="button" aria-expanded="false" aria-controls="commandField">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
@@ -44,6 +48,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
         <input id="commandInput" type="search" placeholder="Поиск в CriproSae…" aria-label="Поиск в CriproSae">
       </div>
+    </div>
+    <button class="avatar-button" id="avatarButton" type="button" aria-label="Открыть профиль">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.5 3.1-5.3 7-5.3s6.3 1.8 7 5.3"/></svg>
+    </button>
     </div>
     <div class="command-status" id="commandStatus" role="status" aria-live="polite"></div>
   </div>
@@ -80,7 +88,7 @@
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
       const closedWidth = 118;
       let open = false, width = closedWidth, velocity = 0, raf = 0;
-      const expandedWidth = () => Math.min(420, window.innerWidth - 32);
+      const expandedWidth = () => Math.min(420, window.innerWidth - 32 - 52);
       function setOpen(next) {
         open = next;
         trigger.hidden = next;
@@ -127,6 +135,7 @@
 
     (() => {
       const tabs = [...document.querySelectorAll('.tab')];
+      document.getElementById('avatarButton').addEventListener('click', () => tabs[0].click());
       const indicator = document.getElementById('indicator');
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
       const stiffness = 520;
