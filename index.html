@@ -133,6 +133,25 @@
     .developer-status { min-height:18px; margin:4px 2px 0; color:#777d87; font-size:12px; line-height:1.45; }
 
 
+    .extra-detail { position:absolute; z-index:7; inset:0; display:none; flex-direction:column; min-height:0; overflow-x:hidden; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior-y:contain; background:#fff; padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom)); }
+    .extra-detail.open { display:flex; }
+    .extra-detail > * { flex-shrink:0; }
+    .extra-card { margin-bottom:13px; padding:16px; border-radius:19px; background:#f1f2f4; }
+    .extra-card h3 { margin:0 0 7px; font-size:15px; font-weight:750; }
+    .extra-card p { margin:0; color:#777d87; font-size:12px; line-height:1.5; }
+    .extra-choice { width:100%; min-height:44px; margin-top:9px; padding:0 12px; display:flex; justify-content:space-between; align-items:center; border:1px solid #e1e3e7; border-radius:12px; background:#fff; color:#252932; text-align:left; font:600 13px inherit; }
+    .extra-choice.active { border-color:#17191d; background:#e9eaed; }
+    .extra-status { min-height:18px; color:#777d87; font-size:12px; }
+    body.theme-dark { background:#111318; color:#f2f3f5; }
+    body.theme-dark .settings-screen, body.theme-dark .section-screen, body.theme-dark .preferences-detail, body.theme-dark .security-detail, body.theme-dark .developer-detail, body.theme-dark .accounts-detail, body.theme-dark .extra-detail { background:#111318; color:#f2f3f5; }
+    body.theme-dark .settings-group, body.theme-dark .settings-profile, body.theme-dark .preference-block, body.theme-dark .security-card, body.theme-dark .developer-card, body.theme-dark .account-balance-card, body.theme-dark .account-item, body.theme-dark .extra-card, body.theme-dark .profile-hero, body.theme-dark .profile-info, body.theme-dark .chat-empty, body.theme-dark .history-empty { background:#20232b; color:#f2f3f5; }
+    body.theme-dark .settings-row, body.theme-dark .preferences-title, body.theme-dark .settings-title, body.theme-dark .settings-profile-name, body.theme-dark .account-balance-value, body.theme-dark .account-item-name { color:#f2f3f5; }
+    body.theme-dark .settings-row, body.theme-dark .profile-info-row { border-color:#343842; }
+    body.theme-dark .preference-option, body.theme-dark .security-action, body.theme-dark .developer-button, body.theme-dark .extra-choice { background:#292d36; border-color:#414653; color:#f2f3f5; }
+    body.theme-dark .preference-option.selected, body.theme-dark .extra-choice.active { background:#383e49; border-color:#aeb5c2; }
+    body.theme-dark .settings-search { background:#242832; }
+    body.theme-dark .settings-search input { color:#f2f3f5; }
+    body.theme-dark .preferences-back, body.theme-dark .section-back { background:#292d36; color:#f2f3f5; }
     .accounts-detail { position:absolute; z-index:6; inset:0; display:none; flex-direction:column; min-height:0; overflow-x:hidden; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior-y:contain; background:#fff; padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom)); }
     .accounts-detail.open { display:flex; }
     .accounts-detail > * { flex-shrink:0; }
@@ -248,6 +267,7 @@
         <button class="settings-row" type="button" data-setting="Безопасность и конфиденциальность"><svg class="settings-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 21 6v6c0 5-3.8 8-9 10-5.2-2-9-5-9-10V6z"/></svg><span class="settings-row-label">Безопасность и конфид...</span><svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
       <div class="settings-group">
+        <button class="settings-row" type="button" data-setting="Внешний вид"><span class="settings-row-icon">◐</span><span class="settings-row-label">Внешний вид</span><svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
         <button class="settings-row" type="button" data-setting="Активные сети"><svg class="settings-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M8 3.5c2 2.4 2 14.6 0 17M16 3.5c-2 2.4-2 14.6 0 17M4 16h16"/></svg><span class="settings-row-label">Активные сети</span><span class="settings-row-value">Все</span><svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
         <button class="settings-row" type="button" data-setting="Контакты"><svg class="settings-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M8.5 17c.7-2 2-3 3.5-3s2.8 1 3.5 3"/></svg><span class="settings-row-label">Контакты</span><svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
         <button class="settings-row" type="button" data-setting="Подключенные приложения"><svg class="settings-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg><span class="settings-row-label">Подключенные прилож...</span><svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
@@ -256,6 +276,7 @@
         <button class="settings-row" type="button" data-setting="Настройки разработчика"><svg class="settings-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m8 9 3 3-3 3m6 0h3"/></svg><span class="settings-row-label">Настройки разработчика</span><svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
       <div class="settings-group">
+        <button class="settings-row" type="button" data-setting="О приложении"><span class="settings-row-icon">ⓘ</span><span class="settings-row-label">О приложении</span><svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
         <button class="settings-row" type="button" data-setting="Помощь и поддержка"><svg class="settings-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span class="settings-row-label">Помощь и поддержка</span><svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
         <button class="settings-row" type="button" data-setting="Пригласите своих друзей"><svg class="settings-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11S3.2 14 3.2 8.8A4.5 4.5 0 0 1 12 6.5a4.5 4.5 0 0 1 8.8 2.3Z"/></svg><span class="settings-row-label">Пригласите своих друзей</span><svg class="settings-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
       </div>
@@ -356,6 +377,10 @@
         <span class="account-item-check" aria-label="Выбран">✓</span>
       </div>
       <p class="accounts-note">Сейчас это демонстрационный экран. Баланс $0.00 и аккаунт 1 не связаны с реальными средствами или финансовыми счетами.</p>
+    </div>
+    <div class="extra-detail" id="extraDetail" aria-hidden="true">
+      <div class="preferences-head"><button class="preferences-back" id="extraBack" type="button" aria-label="Назад">‹</button><h2 class="preferences-title" id="extraTitle">Раздел</h2></div>
+      <div id="extraContent"></div><p class="extra-status" id="extraStatus" role="status" aria-live="polite"></p>
     </div>
     <div class="security-detail" id="securityDetail" aria-hidden="true">
       <div class="preferences-head">
@@ -688,7 +713,31 @@
         preferences = { ...preferenceDefaults };
         refreshPreferences();
         settingsSearch.value = '';
-        settingsScreen.querySelectorAll('[data-setting]').forEach(item => { item.hidden = false; });
+        const extraDetail = document.getElementById('extraDetail');
+      const extraTitle = document.getElementById('extraTitle');
+      const extraContent = document.getElementById('extraContent');
+      const extraStatus = document.getElementById('extraStatus');
+      let extraPrefs = { theme:'light' };
+      try { extraPrefs = { ...extraPrefs, ...JSON.parse(localStorage.getItem('criprosae-extra-preferences') || '{}') }; } catch (error) {}
+      function applyTheme() { const dark = extraPrefs.theme === 'dark' || (extraPrefs.theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches); document.body.classList.toggle('theme-dark', dark); }
+      function openExtra(title, content) { preferencesDetail.classList.remove('open'); securityDetail.classList.remove('open'); developerDetail.classList.remove('open'); accountsDetail.classList.remove('open'); preferencesDetail.setAttribute('aria-hidden','true'); securityDetail.setAttribute('aria-hidden','true'); developerDetail.setAttribute('aria-hidden','true'); accountsDetail.setAttribute('aria-hidden','true'); extraTitle.textContent=title; extraContent.innerHTML=content; extraStatus.textContent=''; extraDetail.classList.add('open'); extraDetail.setAttribute('aria-hidden','false'); }
+      function closeExtra() { extraDetail.classList.remove('open'); extraDetail.setAttribute('aria-hidden','true'); }
+      document.getElementById('extraBack').addEventListener('click',closeExtra);
+      function showSetting(name) {
+        const card=(title,copy)=>'<div class="extra-card"><h3>'+title+'</h3><p>'+copy+'</p></div>';
+        if(name==='Внешний вид') { openExtra(name,'<p class="preferences-intro">Выберите оформление приложения. Выбор сохраняется на устройстве.</p><div class="extra-card"><h3>Тема оформления</h3>'+[['light','Светлая'],['dark','Тёмная'],['system','Как в системе']].map(([v,l])=>'<button class="extra-choice '+(extraPrefs.theme===v?'active':'')+'" data-theme="'+v+'" type="button"><span>'+l+'</span><span>'+(extraPrefs.theme===v?'✓':'')+'</span></button>').join('')+'</div>'+card('Цвет интерфейса','Используется нейтральная палитра CriproSae.')); }
+        else if(name==='Активные сети') openExtra(name,card('Сетевые подключения','Сети пока не подключены. Этот экран показывает только состояние интерфейса; реальные блокчейн-соединения отсутствуют.')+card('Доступность','Подключение сетей появится после разработки безопасной архитектуры.'));
+        else if(name==='Контакты') openExtra(name,card('Контакты устройства','Приложение не запрашивает доступ к адресной книге и не загружает контакты.')+card('Список контактов','Импорт контактов пока не реализован.'));
+        else if(name==='Подключенные приложения') openExtra(name,card('Нет подключённых приложений','Сторонние приложения пока не подключены. Не передавайте сторонним сайтам пароли, ключи или фразы восстановления.')+card('Разрешения','Управление разрешениями появится вместе с поддерживаемыми интеграциями.'));
+        else if(name==='Помощь и поддержка') openExtra(name,card('Частые вопросы','CriproSae сейчас работает как демонстрационный интерфейс. Балансы и операции не являются реальными.')+card('Техническая поддержка','Канал поддержки ещё не подключён. Для диагностики доступен локальный режим разработчика.'));
+        else if(name==='Пригласите своих друзей') openExtra(name,card('Приглашение','Персональная пригласительная ссылка пока не создана. Функция появится после подключения аккаунтов.')+'<button class="extra-choice" id="inviteInfo" type="button">Понятно</button>');
+        else if(name==='О приложении') openExtra(name,card('CriproSae','Версия 0.1.0 · Demo')+card('Платформа','Web · GitHub Pages')+card('Состояние','Демонстрационная версия. Сервер, авторизация и внешние сервисы не подключены.')+card('Конфиденциальность','Настройки интерфейса хранятся локально в браузере.'));
+        else if(name==='Профиль аккаунта') openExtra(name,card('Профиль','Данные профиля пока демонстрационные. Редактирование станет доступно после подключения системы аккаунтов.')+card('Имя пользователя','@Vipudo'));
+        else settingsStatus.textContent=name+' — раздел пока не реализован';
+      }
+      extraContent.addEventListener('click',event=>{ const t=event.target.closest('[data-theme]'); if(t){ extraPrefs.theme=t.dataset.theme; try{localStorage.setItem('criprosae-extra-preferences',JSON.stringify(extraPrefs));}catch(error){} applyTheme(); showSetting('Внешний вид'); extraStatus.textContent='Тема сохранена на этом устройстве.'; } if(event.target.closest('#inviteInfo')) extraStatus.textContent='Приглашения пока недоступны в демоверсии.'; });
+      applyTheme();
+      settingsScreen.querySelectorAll('[data-setting]').forEach(item => { item.hidden = false; });
         securityStatus.textContent = 'Настройки сброшены. Остальные данные аккаунта не затронуты.';
       });
 
@@ -754,11 +803,8 @@
             openSecurity();
             return;
           }
-          if (item.dataset.setting === 'Настройки разработчика') {
-            openDeveloper();
-            return;
-          }
-          settingsStatus.textContent = item.dataset.setting + ' — раздел будет подключён отдельно';
+          if (item.dataset.setting === 'Настройки разработчика') { openDeveloper(); return; }
+          showSetting(item.dataset.setting);
         });
       });
       settingsSearch.addEventListener('input', () => {
