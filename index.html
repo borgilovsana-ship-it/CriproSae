@@ -44,8 +44,8 @@
     .menu-status { min-height:16px; padding:8px 12px 0; color:var(--muted); font-size:11px; }
     .dock-wrap { position:fixed; z-index:10; left:0; right:0; bottom:calc(16px + env(safe-area-inset-bottom)); display:flex; justify-content:center; padding:0 16px; }
     .dock { width:min(100%,390px); padding:7px; border-radius:24px; background:var(--dock); box-shadow:0 10px 32px rgba(20,24,32,.12); }
-    .tabs { position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
-    .indicator { position:absolute; inset:0 auto 0 0; width:33.3333%; border-radius:18px; background:var(--accent); pointer-events:none; transform:translateX(0); }
+    .tabs { position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; overflow:hidden; border-radius:18px; isolation:isolate; }
+    .indicator { position:absolute; z-index:0; inset:0 auto 0 0; width:33.3333%; max-width:33.3333%; border-radius:18px; background:var(--accent); pointer-events:none; transform:translateX(0); transform-origin:center; }
     .tab { position:relative; z-index:1; min-height:58px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px; border:0; border-radius:18px; color:var(--muted); background:transparent; cursor:pointer; -webkit-tap-highlight-color:transparent; }
     .tab svg { width:21px; height:21px; }
     .tab span { font-size:10px; font-weight:650; }
