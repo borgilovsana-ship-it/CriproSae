@@ -56,7 +56,7 @@
     .settings-screen { position:fixed; z-index:40; inset:0; display:none; flex-direction:column; overflow:hidden; background:#000; color:#f3f3f3; padding:calc(18px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom)); }
     body.settings-open .settings-screen { display:flex; }
     body.settings-open { overflow:hidden; }
-    .settings-handle { width:64px; height:5px; flex:none; margin:0 auto 18px; border-radius:8px; background:#777; }
+    .settings-handle { width:64px; height:5px; flex:none; margin:0 auto 18px; padding:0; border:0; border-radius:8px; background:#777; cursor:pointer; }
     .settings-scroll { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:0 18px 28px; scrollbar-width:none; }
     .settings-scroll::-webkit-scrollbar { display:none; }
     .settings-title { margin:0 0 16px; font-size:30px; line-height:1.2; letter-spacing:-.7px; font-weight:750; }
@@ -124,7 +124,7 @@
   </aside>
 
   <section class="settings-screen" id="settingsScreen" aria-label="Настройки" aria-hidden="true">
-    <div class="settings-handle"></div>
+    <button class="settings-handle" id="settingsHandle" type="button" aria-label="Закрыть настройки"></button>
     <div class="settings-scroll">
       <h1 class="settings-title">Настройки</h1>
       <label class="settings-search">
@@ -202,6 +202,7 @@
       });
 
       const settingsScreen = document.getElementById('settingsScreen');
+      document.getElementById('settingsHandle').addEventListener('click', closeSettings);
       const settingsStatus = document.getElementById('settingsStatus');
       const settingsSearch = document.getElementById('settingsSearch');
       function closeSettings() {
