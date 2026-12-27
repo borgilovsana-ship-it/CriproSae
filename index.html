@@ -115,6 +115,23 @@
     .security-action.danger { color:#b42318; }
     .security-status { min-height:18px; margin:4px 2px 0; color:#777d87; font-size:12px; line-height:1.45; }
 
+
+    .developer-detail { position:absolute; z-index:5; inset:0; display:none; flex-direction:column; min-height:0; overflow-x:hidden; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior-y:contain; background:#fff; padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom)); }
+    .developer-detail.open { display:flex; }
+    .developer-detail > * { flex-shrink:0; }
+    .developer-card { margin-bottom:13px; padding:16px; border-radius:19px; background:#f1f2f4; }
+    .developer-card-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:7px; }
+    .developer-card-title { margin:0; font-size:15px; font-weight:750; }
+    .developer-copy { margin:0; color:#777d87; font-size:12px; line-height:1.5; }
+    .developer-value { color:#252932; font-size:12px; font-weight:700; }
+    .developer-toggle { width:46px; height:27px; flex:none; padding:3px; border:0; border-radius:18px; background:#c7cbd2; }
+    .developer-toggle::after { content:""; display:block; width:21px; height:21px; border-radius:50%; background:#fff; transition:transform .2s ease; }
+    .developer-toggle[aria-pressed="true"] { background:#17191d; }
+    .developer-toggle[aria-pressed="true"]::after { transform:translateX(19px); }
+    .developer-log { max-height:190px; overflow:auto; margin-top:10px; padding:11px; border-radius:12px; background:#fff; color:#59616d; font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .developer-button { width:100%; min-height:43px; margin-top:11px; padding:0 13px; border:1px solid #e1e3e7; border-radius:12px; background:#fff; color:#252932; text-align:center; font:600 13px inherit; }
+    .developer-status { min-height:18px; margin:4px 2px 0; color:#777d87; font-size:12px; line-height:1.45; }
+
     /* Profile, chats and transaction history */
     .section-screen { position:fixed; z-index:50; inset:0; width:100%; min-width:0; display:none; flex-direction:column; align-items:stretch; overflow:hidden; background:#fff; color:#17191d; padding:calc(18px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom)); }
     body.section-open .section-screen { display:flex; }
@@ -267,6 +284,42 @@
         </div>
       </div>
       <p class="preferences-note" id="preferencesStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div class="developer-detail" id="developerDetail" aria-hidden="true">
+      <div class="preferences-head">
+        <button class="preferences-back" id="developerBack" type="button" aria-label="Назад">‹</button>
+        <h2 class="preferences-title">Режим разработчика</h2>
+      </div>
+      <p class="preferences-intro">Диагностика интерфейса CriproSae. Инструменты работают локально и не управляют реальными кошельками или операциями.</p>
+      <div class="developer-card">
+        <div class="developer-card-head"><h3 class="developer-card-title">Тестовая среда</h3><button class="developer-toggle" id="developerTestToggle" type="button" aria-label="Тестовый режим" aria-pressed="false"></button></div>
+        <p class="developer-copy">Включает только демонстрационный режим интерфейса с условными данными. Подключения к блокчейнам и реальные операции не выполняются.</p>
+        <p class="developer-copy" id="developerTestState" style="margin-top:8px">Сейчас: обычный режим интерфейса.</p>
+      </div>
+      <div class="developer-card">
+        <h3 class="developer-card-title">Журнал событий</h3>
+        <p class="developer-copy">Локальные события этого экрана. Это не серверные логи.</p>
+        <div class="developer-log" id="developerLog" role="log" aria-live="polite">[INFO] Панель разработчика открыта.</div>
+        <button class="developer-button" id="developerClearLog" type="button">Очистить журнал</button>
+      </div>
+      <div class="developer-card">
+        <h3 class="developer-card-title">Статус приложения</h3>
+        <p class="developer-copy">Версия интерфейса: <strong class="developer-value">0.1.0 · Demo</strong><br>Сборка: <strong class="developer-value">Web / GitHub Pages</strong><br>Хранилище настроек: <strong class="developer-value">Локальное устройство</strong><br>Состояние: <strong class="developer-value">Демонстрационная версия</strong></p>
+      </div>
+      <div class="developer-card">
+        <h3 class="developer-card-title">Информация о подключении</h3>
+        <p class="developer-copy">Сервер: не подключён<br>Авторизация: не подключена<br>Сетевые сервисы: не подключены<br>Все отображаемые балансы и операции — демонстрационные.</p>
+      </div>
+      <div class="developer-card">
+        <div class="developer-card-head"><h3 class="developer-card-title">Экспериментальные функции</h3><button class="developer-toggle" id="developerLabelsToggle" type="button" aria-label="Диагностические метки" aria-pressed="false"></button></div>
+        <p class="developer-copy">Показывать небольшую локальную диагностическую метку в панели разработчика. На работу приложения и данные аккаунта не влияет.</p>
+      </div>
+      <div class="developer-card">
+        <h3 class="developer-card-title">Экспорт отчёта</h3>
+        <p class="developer-copy">Скачать технический отчёт с версией, настройками интерфейса и локальным журналом. Пароли, ключи и фразы восстановления не включаются.</p>
+        <button class="developer-button" id="developerExport" type="button">Скачать отчёт</button>
+      </div>
+      <p class="developer-status" id="developerStatus" role="status" aria-live="polite"></p>
     </div>
     <div class="security-detail" id="securityDetail" aria-hidden="true">
       <div class="preferences-head">
@@ -496,6 +549,71 @@
         settingsStatus.textContent = '';
         settingsSearch.value = '';
       });
+      const developerDetail = document.getElementById('developerDetail');
+      const developerLog = document.getElementById('developerLog');
+      const developerStatus = document.getElementById('developerStatus');
+      const developerEvents = ['[INFO] Панель разработчика открыта.'];
+      let developerTestMode = false;
+      let developerLabels = false;
+      function addDeveloperEvent(message) {
+        const stamp = new Date().toLocaleTimeString('ru-RU');
+        developerEvents.push('[' + stamp + '] ' + message);
+        if (developerEvents.length > 80) developerEvents.shift();
+        developerLog.textContent = developerEvents.join('\\n');
+        developerLog.scrollTop = developerLog.scrollHeight;
+      }
+      function openDeveloper() {
+        preferencesDetail.classList.remove('open');
+        preferencesDetail.setAttribute('aria-hidden','true');
+        securityDetail.classList.remove('open');
+        securityDetail.setAttribute('aria-hidden','true');
+        developerDetail.classList.add('open');
+        developerDetail.setAttribute('aria-hidden','false');
+        developerStatus.textContent = '';
+        addDeveloperEvent('Экран диагностики открыт');
+      }
+      function closeDeveloper() {
+        developerDetail.classList.remove('open');
+        developerDetail.setAttribute('aria-hidden','true');
+      }
+      document.getElementById('developerBack').addEventListener('click', closeDeveloper);
+      document.getElementById('developerTestToggle').addEventListener('click', event => {
+        developerTestMode = !developerTestMode;
+        event.currentTarget.setAttribute('aria-pressed', String(developerTestMode));
+        document.getElementById('developerTestState').textContent = developerTestMode ? 'Сейчас: демонстрационный режим интерфейса.' : 'Сейчас: обычный режим интерфейса.';
+        addDeveloperEvent(developerTestMode ? 'Включён локальный демонстрационный режим' : 'Демонстрационный режим выключен');
+        developerStatus.textContent = 'Изменён только режим отображения.';
+      });
+      document.getElementById('developerLabelsToggle').addEventListener('click', event => {
+        developerLabels = !developerLabels;
+        event.currentTarget.setAttribute('aria-pressed', String(developerLabels));
+        addDeveloperEvent(developerLabels ? 'Диагностические метки включены' : 'Диагностические метки выключены');
+        developerStatus.textContent = developerLabels ? 'Диагностические метки включены.' : 'Диагностические метки выключены.';
+      });
+      document.getElementById('developerClearLog').addEventListener('click', () => {
+        developerEvents.length = 0;
+        developerLog.textContent = 'Журнал очищен.';
+        developerStatus.textContent = 'Локальный журнал очищен.';
+      });
+      document.getElementById('developerExport').addEventListener('click', () => {
+        const report = {
+          app:'CriproSae', version:'0.1.0-demo', build:'Web / GitHub Pages',
+          generatedAt:new Date().toISOString(),
+          environment:developerTestMode ? 'local-demo' : 'interface-demo',
+          connection:{server:'not-connected', authentication:'not-connected', networkServices:'not-connected'},
+          preferences:{language:preferences.language,currency:preferences.currency,notifications:preferences.notifications,animation:preferences.animation},
+          events:developerEvents
+        };
+        const blob = new Blob([JSON.stringify(report,null,2)], {type:'application/json'});
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url; link.download = 'criprosae-diagnostic-report.json';
+        document.body.appendChild(link); link.click(); link.remove();
+        URL.revokeObjectURL(url);
+        addDeveloperEvent('Технический отчёт экспортирован');
+        developerStatus.textContent = 'Отчёт подготовлен для скачивания.';
+      });
+
       const securityDetail = document.getElementById('securityDetail');
       const securityStatus = document.getElementById('securityStatus');
       function openSecurity() {
@@ -577,6 +695,10 @@
           }
           if (item.dataset.setting === 'Безопасность и конфиденциальность') {
             openSecurity();
+            return;
+          }
+          if (item.dataset.setting === 'Настройки разработчика') {
+            openDeveloper();
             return;
           }
           settingsStatus.textContent = item.dataset.setting + ' — раздел будет подключён отдельно';
