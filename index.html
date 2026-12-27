@@ -83,8 +83,9 @@
 
 
     /* Functional preferences panel */
-    .preferences-detail { position:absolute; z-index:3; inset:0; display:none; flex-direction:column; background:#fff; padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom)); }
+    .preferences-detail { position:absolute; z-index:3; inset:0; display:none; flex-direction:column; min-height:0; overflow-x:hidden; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior-y:contain; touch-action:pan-y; background:#fff; padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom)); }
     .preferences-detail.open { display:flex; }
+    .preferences-detail > * { flex-shrink:0; }
     .preferences-head { display:flex; align-items:center; gap:12px; margin-bottom:22px; }
     .preferences-back { width:38px; height:38px; flex:none; border:0; border-radius:50%; background:#f0f1f3; color:#252932; font-size:23px; }
     .preferences-title { margin:0; font-size:25px; font-weight:750; }
