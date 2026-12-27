@@ -132,6 +132,22 @@
     .developer-button { width:100%; min-height:43px; margin-top:11px; padding:0 13px; border:1px solid #e1e3e7; border-radius:12px; background:#fff; color:#252932; text-align:center; font:600 13px inherit; }
     .developer-status { min-height:18px; margin:4px 2px 0; color:#777d87; font-size:12px; line-height:1.45; }
 
+
+    .accounts-detail { position:absolute; z-index:6; inset:0; display:none; flex-direction:column; min-height:0; overflow-x:hidden; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior-y:contain; background:#fff; padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom)); }
+    .accounts-detail.open { display:flex; }
+    .accounts-detail > * { flex-shrink:0; }
+    .account-balance-card { margin-bottom:18px; padding:22px 18px; border-radius:22px; background:#f1f2f4; }
+    .account-balance-label { margin:0 0 8px; color:#777d87; font-size:13px; }
+    .account-balance-value { margin:0; color:#17191d; font-size:32px; font-weight:800; letter-spacing:-.7px; }
+    .accounts-section-title { margin:8px 2px 12px; font-size:17px; font-weight:750; }
+    .account-item { display:flex; align-items:center; gap:13px; min-height:68px; padding:12px 15px; border-radius:17px; background:#f1f2f4; }
+    .account-item-icon { width:40px; height:40px; flex:none; display:grid; place-items:center; border-radius:13px; background:#e2e4e8; color:#454b55; font-size:18px; }
+    .account-item-copy { min-width:0; flex:1; }
+    .account-item-name { font-size:14px; font-weight:750; }
+    .account-item-caption { margin-top:4px; color:#777d87; font-size:11px; }
+    .account-item-check { color:#555c67; font-size:18px; }
+    .accounts-note { margin:14px 2px 0; color:#777d87; font-size:11px; line-height:1.5; }
+
     /* Profile, chats and transaction history */
     .section-screen { position:fixed; z-index:50; inset:0; width:100%; min-width:0; display:none; flex-direction:column; align-items:stretch; overflow:hidden; background:#fff; color:#17191d; padding:calc(18px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom)); }
     body.section-open .section-screen { display:flex; }
@@ -320,6 +336,26 @@
         <button class="developer-button" id="developerExport" type="button">Скачать отчёт</button>
       </div>
       <p class="developer-status" id="developerStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div class="accounts-detail" id="accountsDetail" aria-hidden="true">
+      <div class="preferences-head">
+        <button class="preferences-back" id="accountsBack" type="button" aria-label="Назад">‹</button>
+        <h2 class="preferences-title">Управление аккаунтами</h2>
+      </div>
+      <div class="account-balance-card">
+        <p class="account-balance-label">Деньги</p>
+        <p class="account-balance-value">$0.00</p>
+      </div>
+      <h3 class="accounts-section-title">Счета</h3>
+      <div class="account-item">
+        <div class="account-item-icon">◉</div>
+        <div class="account-item-copy">
+          <div class="account-item-name">Аккаунт 1</div>
+          <div class="account-item-caption">Основной аккаунт · демонстрационный</div>
+        </div>
+        <span class="account-item-check" aria-label="Выбран">✓</span>
+      </div>
+      <p class="accounts-note">Сейчас это демонстрационный экран. Баланс $0.00 и аккаунт 1 не связаны с реальными средствами или финансовыми счетами.</p>
     </div>
     <div class="security-detail" id="securityDetail" aria-hidden="true">
       <div class="preferences-head">
@@ -549,6 +585,23 @@
         settingsStatus.textContent = '';
         settingsSearch.value = '';
       });
+      const accountsDetail = document.getElementById('accountsDetail');
+      function openAccounts() {
+        preferencesDetail.classList.remove('open');
+        preferencesDetail.setAttribute('aria-hidden','true');
+        securityDetail.classList.remove('open');
+        securityDetail.setAttribute('aria-hidden','true');
+        developerDetail.classList.remove('open');
+        developerDetail.setAttribute('aria-hidden','true');
+        accountsDetail.classList.add('open');
+        accountsDetail.setAttribute('aria-hidden','false');
+      }
+      function closeAccounts() {
+        accountsDetail.classList.remove('open');
+        accountsDetail.setAttribute('aria-hidden','true');
+      }
+      document.getElementById('accountsBack').addEventListener('click', closeAccounts);
+
       const developerDetail = document.getElementById('developerDetail');
       const developerLog = document.getElementById('developerLog');
       const developerStatus = document.getElementById('developerStatus');
@@ -689,6 +742,10 @@
       refreshPreferences();
       settingsScreen.querySelectorAll('[data-setting]').forEach(item => {
         item.addEventListener('click', () => {
+          if (item.dataset.setting === 'Управление аккаунтами') {
+            openAccounts();
+            return;
+          }
           if (item.dataset.setting === 'Параметры') {
             openPreferences();
             return;
