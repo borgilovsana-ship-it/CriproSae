@@ -81,6 +81,29 @@
     @media (max-width:380px) { .settings-title { font-size:28px; } .settings-row { min-height:60px; padding:0 14px 0 18px; gap:12px; font-size:15px; } .settings-profile { min-height:76px; } }
 
 
+
+    /* Functional preferences panel */
+    .preferences-detail { position:absolute; z-index:3; inset:0; display:none; flex-direction:column; background:#fff; padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom)); }
+    .preferences-detail.open { display:flex; }
+    .preferences-head { display:flex; align-items:center; gap:12px; margin-bottom:22px; }
+    .preferences-back { width:38px; height:38px; flex:none; border:0; border-radius:50%; background:#f0f1f3; color:#252932; font-size:23px; }
+    .preferences-title { margin:0; font-size:25px; font-weight:750; }
+    .preferences-intro { margin:0 0 20px; color:#777d87; font-size:13px; line-height:1.45; }
+    .preference-block { margin-bottom:18px; padding:16px; border-radius:20px; background:#f1f2f4; }
+    .preference-label { display:block; margin-bottom:12px; font-size:14px; font-weight:700; }
+    .preference-options { display:grid; gap:8px; }
+    .preference-option { min-height:46px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 13px; border:1px solid #e1e3e7; border-radius:13px; background:#fff; color:#252932; text-align:left; font:600 14px inherit; font-size:14px; }
+    .preference-option.selected { border-color:#17191d; background:#e9eaed; }
+    .preference-check { color:#17191d; font-weight:800; }
+    .preference-toggle { width:48px; height:28px; padding:3px; border:0; border-radius:20px; background:#c7cbd2; transition:background .2s ease; }
+    .preference-toggle::after { content:""; display:block; width:22px; height:22px; border-radius:50%; background:#fff; transition:transform .2s ease; }
+    .preference-toggle[aria-pressed="true"] { background:#17191d; }
+    .preference-toggle[aria-pressed="true"]::after { transform:translateX(20px); }
+    .preferences-note { margin:4px 2px 0; color:#777d87; font-size:11px; line-height:1.45; }
+    body.anim-off *, body.anim-off *::before, body.anim-off *::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; }
+    body.anim-min *, body.anim-min *::before, body.anim-min *::after { transition-duration:.08s!important; animation-duration:.08s!important; }
+    body.anim-max *, body.anim-max *::before, body.anim-max *::after { transition-duration:.65s!important; animation-duration:.65s!important; }
+
     /* Profile, chats and transaction history */
     .section-screen { position:fixed; z-index:50; inset:0; width:100%; min-width:0; display:none; flex-direction:column; align-items:stretch; overflow:hidden; background:#fff; color:#17191d; padding:calc(18px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom)); }
     body.section-open .section-screen { display:flex; }
@@ -194,6 +217,46 @@
       </div>
       <div class="settings-status" id="settingsStatus" role="status" aria-live="polite"></div>
     </div>
+    <div class="preferences-detail" id="preferencesDetail" aria-hidden="true">
+      <div class="preferences-head">
+        <button class="preferences-back" id="preferencesBack" type="button" aria-label="Назад">‹</button>
+        <h2 class="preferences-title">Параметры</h2>
+      </div>
+      <p class="preferences-intro">Настрой параметры приложения. Выбор сохраняется на этом устройстве.</p>
+      <div class="preference-block">
+        <span class="preference-label">Язык интерфейса</span>
+        <div class="preference-options" id="languageOptions">
+          <button class="preference-option" type="button" data-pref="language" data-value="ru"><span>Русский</span><span class="preference-check"></span></button>
+          <button class="preference-option" type="button" data-pref="language" data-value="en"><span>English</span><span class="preference-check"></span></button>
+        </div>
+        <p class="preferences-note">Выбор языка сохраняется. Полный перевод всех экранов будет добавляться постепенно.</p>
+      </div>
+      <div class="preference-block">
+        <span class="preference-label">Валюта</span>
+        <div class="preference-options" id="currencyOptions">
+          <button class="preference-option" type="button" data-pref="currency" data-value="USD"><span>USD · Доллар США</span><span class="preference-check"></span></button>
+          <button class="preference-option" type="button" data-pref="currency" data-value="EUR"><span>EUR · Евро</span><span class="preference-check"></span></button>
+          <button class="preference-option" type="button" data-pref="currency" data-value="RUB"><span>RUB · Российский рубль</span><span class="preference-check"></span></button>
+        </div>
+      </div>
+      <div class="preference-block">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <span class="preference-label" style="margin:0">Уведомления</span>
+          <button class="preference-toggle" id="notificationsToggle" type="button" aria-label="Уведомления" aria-pressed="true"></button>
+        </div>
+        <p class="preferences-note">Это настройка предпочтения в приложении. Push-уведомления пока не подключены.</p>
+      </div>
+      <div class="preference-block">
+        <span class="preference-label">Уровень анимаций</span>
+        <div class="preference-options" id="animationOptions">
+          <button class="preference-option" type="button" data-pref="animation" data-value="off"><span>Выключены</span><span class="preference-check"></span></button>
+          <button class="preference-option" type="button" data-pref="animation" data-value="min"><span>Минимальные</span><span class="preference-check"></span></button>
+          <button class="preference-option" type="button" data-pref="animation" data-value="standard"><span>Стандартные</span><span class="preference-check"></span></button>
+          <button class="preference-option" type="button" data-pref="animation" data-value="max"><span>Максимальные</span><span class="preference-check"></span></button>
+        </div>
+      </div>
+      <p class="preferences-note" id="preferencesStatus" role="status" aria-live="polite"></p>
+    </div>
   </section>
 
 
@@ -293,6 +356,16 @@
         closeMenu();
         sectionTitle.textContent = name;
         sectionContent.innerHTML = sectionMarkup[name] || '<div class="chat-empty">Этот раздел пока находится в разработке.</div>';
+        if (name === 'Профиль') {
+          const currency = preferences.currency || 'USD';
+          const formatted = new Intl.NumberFormat(preferences.language === 'en' ? 'en-US' : 'ru-RU', { style:'currency', currency, maximumFractionDigits:2 }).format(0);
+          const stats = sectionContent.querySelectorAll('.profile-stat strong');
+          if (stats[1]) stats[1].textContent = formatted;
+          const balanceLabel = sectionContent.querySelectorAll('.profile-stat span');
+          if (balanceLabel[1]) balanceLabel[1].textContent = 'Баланс · ' + currency;
+          const currencyInfo = sectionContent.querySelector('.profile-info-row:last-child strong');
+          if (currencyInfo) currencyInfo.textContent = currency;
+        }
         document.body.classList.add('section-open');
         sectionScreen.setAttribute('aria-hidden','false');
         if (name === 'История') {
@@ -387,8 +460,60 @@
         settingsStatus.textContent = '';
         settingsSearch.value = '';
       });
+      const preferencesDetail = document.getElementById('preferencesDetail');
+      const preferencesStatus = document.getElementById('preferencesStatus');
+      const preferenceDefaults = { language:'ru', currency:'USD', notifications:true, animation:'standard' };
+      let preferences = { ...preferenceDefaults };
+      try {
+        const saved = JSON.parse(localStorage.getItem('criprosae-preferences') || '{}');
+        preferences = { ...preferenceDefaults, ...saved };
+      } catch (error) {}
+      function savePreferences() {
+        try { localStorage.setItem('criprosae-preferences', JSON.stringify(preferences)); } catch (error) {}
+      }
+      function refreshPreferences() {
+        preferencesDetail.querySelectorAll('[data-pref]').forEach(button => {
+          const selected = preferences[button.dataset.pref] === button.dataset.value;
+          button.classList.toggle('selected', selected);
+          button.querySelector('.preference-check').textContent = selected ? '✓' : '';
+        });
+        document.getElementById('notificationsToggle').setAttribute('aria-pressed', String(preferences.notifications));
+        document.documentElement.lang = preferences.language;
+        document.body.classList.remove('anim-off','anim-min','anim-max');
+        if (preferences.animation !== 'standard') document.body.classList.add('anim-' + preferences.animation);
+      }
+      function openPreferences() {
+        preferencesDetail.classList.add('open');
+        preferencesDetail.setAttribute('aria-hidden','false');
+        preferencesStatus.textContent = '';
+        refreshPreferences();
+      }
+      function closePreferences() {
+        preferencesDetail.classList.remove('open');
+        preferencesDetail.setAttribute('aria-hidden','true');
+      }
+      document.getElementById('preferencesBack').addEventListener('click', closePreferences);
+      preferencesDetail.querySelectorAll('[data-pref]').forEach(button => {
+        button.addEventListener('click', () => {
+          preferences[button.dataset.pref] = button.dataset.value;
+          savePreferences();
+          refreshPreferences();
+          preferencesStatus.textContent = 'Настройка сохранена';
+        });
+      });
+      document.getElementById('notificationsToggle').addEventListener('click', event => {
+        preferences.notifications = !preferences.notifications;
+        savePreferences();
+        refreshPreferences();
+        preferencesStatus.textContent = preferences.notifications ? 'Предпочтение уведомлений включено' : 'Предпочтение уведомлений выключено';
+      });
+      refreshPreferences();
       settingsScreen.querySelectorAll('[data-setting]').forEach(item => {
         item.addEventListener('click', () => {
+          if (item.dataset.setting === 'Параметры') {
+            openPreferences();
+            return;
+          }
           settingsStatus.textContent = item.dataset.setting + ' — раздел будет подключён отдельно';
         });
       });
