@@ -315,6 +315,12 @@
         <button class="settings-row" type="button" data-setting="Подключенные приложения"><svg class="settings-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg><span class="settings-row-label">Подключенные прилож...</span><svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
       <div class="settings-group">
+        <button class="settings-row" type="button" data-setting="Коллекции NFT"><span class="settings-row-icon">◇</span><span class="settings-row-label">Коллекции NFT</span><svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button class="settings-row" type="button" data-setting="QR-код и адрес"><span class="settings-row-icon">▦</span><span class="settings-row-label">QR-код и адрес</span><svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button class="settings-row" type="button" data-setting="Резервная копия"><span class="settings-row-icon">⇧</span><span class="settings-row-label">Резервная копия</span><svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button class="settings-row" type="button" data-setting="История уведомлений"><span class="settings-row-icon">◷</span><span class="settings-row-label">История уведомлений</span><svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <div class="settings-group">
         <button class="settings-row" type="button" data-setting="Настройки разработчика"><svg class="settings-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m8 9 3 3-3 3m6 0h3"/></svg><span class="settings-row-label">Настройки разработчика</span><svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
       <div class="settings-group">
@@ -487,7 +493,6 @@
         <input id="assetSearch" type="search" placeholder="Поиск токенов" aria-label="Поиск токенов">
         <select id="assetSort" aria-label="Сортировка активов"><option value="default">По умолчанию</option><option value="name">По названию</option><option value="value">По стоимости</option></select>
       </div>
-      <div class="wallet-net-row"><label for="walletNetwork">Тестовая сеть</label><select id="walletNetwork"><option>Solana Devnet</option><option>Ethereum Sepolia</option><option>Polygon Amoy</option></select></div>
       <div id="assetList" class="asset-list">
         <div class="asset-row" data-asset="sol" data-name="Solana" data-value="0"><span class="asset-coin">◎</span><span class="asset-meta"><strong>Solana</strong><small>SOL · тестовый актив</small></span><span class="asset-value"><strong>0 SOL</strong><small>$0.00</small></span><button class="asset-star" type="button" aria-label="В избранное" aria-pressed="false">☆</button><button class="asset-hide" type="button" aria-label="Скрыть актив">•••</button></div>
         <div class="asset-row" data-asset="eth" data-name="Ethereum" data-value="0"><span class="asset-coin">◇</span><span class="asset-meta"><strong>Ethereum</strong><small>ETH · тестовый актив</small></span><span class="asset-value"><strong>0 ETH</strong><small>$0.00</small></span><button class="asset-star" type="button" aria-label="В избранное" aria-pressed="false">☆</button><button class="asset-hide" type="button" aria-label="Скрыть актив">•••</button></div>
@@ -496,21 +501,6 @@
       <div class="wallet-inline-actions"><button type="button" id="showHiddenAssets">Показать скрытые</button><button type="button" id="walletReceive">Получить · демо</button></div>
       <div id="walletMessage" class="wallet-message" role="status" aria-live="polite">Все активы и значения демонстрационные.</div>
     </section>
-    <div class="home-section-head"><h2>Коллекции NFT</h2><span>Демо</span></div>
-    <section class="wallet-panel nft-demo"><div class="nft-art">◇</div><div><strong>Тестовая коллекция</strong><p>Здесь будут отображаться ваши NFT. Реальные коллекции не загружаются.</p></div></section>
-    <div class="home-section-head"><h2>График активности</h2><span>Без рыночных данных</span></div>
-    <section class="wallet-panel"><div class="demo-chart"><svg viewBox="0 0 320 76" role="img" aria-label="Декоративный демонстрационный график"><path d="M2 62 L42 55 L78 58 L116 35 L151 43 L190 20 L224 31 L260 13 L318 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 62 L42 55 L78 58 L116 35 L151 43 L190 20 L224 31 L260 13 L318 22 L318 76 L2 76Z" fill="currentColor" opacity=".08"/></svg></div><p class="wallet-footnote">График иллюстративный и не отражает цены или доходность.</p></section>
-    <div class="home-section-head"><h2>Инструменты</h2><span>Локально</span></div>
-    <section class="wallet-panel wallet-tools">
-      <button type="button" id="walletQr">QR-код и адрес</button>
-      <button type="button" id="walletContacts">Адресная книга</button>
-      <button type="button" id="walletNotifications">Уведомления</button>
-      <button type="button" id="walletSecurity">Центр безопасности</button>
-      <button type="button" id="walletApps">Подключённые приложения</button>
-      <button type="button" id="walletBackup">Резервная копия настроек</button>
-    </section>
-    <input id="walletImportFile" type="file" accept="application/json" hidden>
-
     <p class="home-home-status" id="homeStatus" role="status" aria-live="polite">Это демонстрационная главная страница.</p>
   </main>
   <div class="dock-wrap">
@@ -824,16 +814,39 @@
       function showSetting(name) {
         const card=(title,copy)=>'<div class="extra-card"><h3>'+title+'</h3><p>'+copy+'</p></div>';
         if(name==='Внешний вид') { openExtra(name,'<p class="preferences-intro">Выберите оформление приложения. Выбор сохраняется на устройстве.</p><div class="extra-card"><h3>Тема оформления</h3>'+[['light','Светлая'],['dark','Тёмная'],['system','Как в системе']].map(([v,l])=>'<button class="extra-choice '+(extraPrefs.theme===v?'active':'')+'" data-theme="'+v+'" type="button"><span>'+l+'</span><span>'+(extraPrefs.theme===v?'✓':'')+'</span></button>').join('')+'</div>'+card('Цвет интерфейса','Используется нейтральная палитра CriproSae.')); }
-        else if(name==='Активные сети') openExtra(name,card('Сетевые подключения','Сети пока не подключены. Этот экран показывает только состояние интерфейса; реальные блокчейн-соединения отсутствуют.')+card('Доступность','Подключение сетей появится после разработки безопасной архитектуры.'));
-        else if(name==='Контакты') openExtra(name,card('Контакты устройства','Приложение не запрашивает доступ к адресной книге и не загружает контакты.')+card('Список контактов','Импорт контактов пока не реализован.'));
-        else if(name==='Подключенные приложения') openExtra(name,card('Нет подключённых приложений','Сторонние приложения пока не подключены. Не передавайте сторонним сайтам пароли, ключи или фразы восстановления.')+card('Разрешения','Управление разрешениями появится вместе с поддерживаемыми интеграциями.'));
+        else if(name==='Активные сети') openExtra(name,'<p class="preferences-intro">Выберите демонстрационную сеть. Реальные блокчейн-соединения не выполняются.</p><div class="extra-card"><h3>Текущая тестовая сеть</h3><select id="settingsNetwork" class="extra-choice" style="width:100%"><option>Solana Devnet</option><option>Ethereum Sepolia</option><option>Polygon Amoy</option></select><p class="security-card-copy" id="settingsNetworkStatus">Выбор сохраняется на этом устройстве.</p></div>');
+        else if(name==='Контакты') openExtra(name,card('Адресная книга','Здесь будут храниться только вручную добавленные тестовые адреса.')+'<div class="extra-card"><h3>Сохранённые адреса</h3><p id="addressBookEmpty">Пока нет сохранённых тестовых адресов.</p><input id="newDemoAddress" class="extra-choice" placeholder="Название или тестовый адрес"><button class="extra-choice" id="addDemoAddress" type="button">Добавить тестовый адрес</button><div id="demoAddressList"></div></div>');
+        else if(name==='Подключенные приложения') openExtra(name,card('Нет подключённых приложений','Сторонние приложения не подключены. Не передавайте сайтам пароли, ключи или фразы восстановления.')+card('Разрешения','Список разрешений пуст. Реальные подключения недоступны.'));
+        else if(name==='Коллекции NFT') openExtra(name,'<div class="extra-card nft-demo"><div class="nft-art">◇</div><div><strong>Тестовая коллекция</strong><p>Коллекции будут отображаться здесь. Реальные NFT не загружаются.</p></div></div>'+card('Элементы коллекции','Пока нет демонстрационных NFT.'));
+        else if(name==='QR-код и адрес') openExtra(name,card('Тестовый адрес','TEST-CRIPRO-0000')+'<div class="extra-card"><h3>QR-код</h3><div style="width:150px;height:150px;margin:12px auto;display:grid;place-items:center;border:1px dashed #9aa0aa;border-radius:14px;font-size:42px">▦</div><p>Это условный макет QR-кода, он не содержит адрес для реальных переводов.</p></div>');
+        else if(name==='Резервная копия') openExtra(name,card('Экспорт настроек','Сохраните локальные настройки интерфейса в JSON-файл. Секреты и данные кошелька не включаются.')+'<button class="extra-choice" id="exportSettingsBackup" type="button">Экспортировать настройки</button><p class="security-status" id="backupStatus"></p>');
+        else if(name==='История уведомлений') openExtra(name,card('Уведомления','Здесь отображаются локальные сообщения приложения. Push-уведомления и серверные события не подключены.')+'<p class="security-card-copy">Пока новых уведомлений нет.</p>');
         else if(name==='Помощь и поддержка') openExtra(name,card('Частые вопросы','CriproSae сейчас работает как демонстрационный интерфейс. Балансы и операции не являются реальными.')+card('Техническая поддержка','Канал поддержки ещё не подключён. Для диагностики доступен локальный режим разработчика.'));
         else if(name==='Пригласите своих друзей') openExtra(name,card('Приглашение','Персональная пригласительная ссылка пока не создана. Функция появится после подключения аккаунтов.')+'<button class="extra-choice" id="inviteInfo" type="button">Понятно</button>');
         else if(name==='О приложении') openExtra(name,card('CriproSae','Версия 0.1.0 · Demo')+card('Платформа','Web · GitHub Pages')+card('Состояние','Демонстрационная версия. Сервер, авторизация и внешние сервисы не подключены.')+card('Конфиденциальность','Настройки интерфейса хранятся локально в браузере.'));
         else if(name==='Профиль аккаунта') openExtra(name,card('Профиль','Данные профиля пока демонстрационные. Редактирование станет доступно после подключения системы аккаунтов.')+card('Имя пользователя','@Vipudo'));
         else settingsStatus.textContent=name+' — раздел пока не реализован';
       }
-      extraContent.addEventListener('click',event=>{ const t=event.target.closest('[data-theme]'); if(t){ extraPrefs.theme=t.dataset.theme; try{localStorage.setItem('criprosae-extra-preferences',JSON.stringify(extraPrefs));}catch(error){} applyTheme(); showSetting('Внешний вид'); extraStatus.textContent='Тема сохранена на этом устройстве.'; } if(event.target.closest('#inviteInfo')) extraStatus.textContent='Приглашения пока недоступны в демоверсии.'; });
+      extraContent.addEventListener('click',event=>{
+        const t=event.target.closest('[data-theme]');
+        if(t){extraPrefs.theme=t.dataset.theme;try{localStorage.setItem('criprosae-extra-preferences',JSON.stringify(extraPrefs));}catch(error){}applyTheme();showSetting('Внешний вид');extraStatus.textContent='Тема сохранена на этом устройстве.';}
+        if(event.target.closest('#inviteInfo')) extraStatus.textContent='Приглашения пока недоступны в демоверсии.';
+        if(event.target.closest('#exportSettingsBackup')){
+          const backup={app:'CriproSae',type:'preferences-only-demo',createdAt:new Date().toISOString(),preferences:JSON.parse(localStorage.getItem('criprosae-preferences')||'{}'),appearance:JSON.parse(localStorage.getItem('criprosae-extra-preferences')||'{}')};
+          const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='criprosae-settings-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+          const status=document.getElementById('backupStatus');if(status)status.textContent='Экспортированы только настройки интерфейса.';
+        }
+        if(event.target.closest('#addDemoAddress')){
+          const input=document.getElementById('newDemoAddress');const value=input?.value.trim();if(!value)return;
+          let saved=[];try{saved=JSON.parse(localStorage.getItem('criprosae-demo-addresses')||'[]');}catch(error){}
+          saved.push(value);localStorage.setItem('criprosae-demo-addresses',JSON.stringify(saved));
+          const list=document.getElementById('demoAddressList');const p=document.createElement('p');p.className='security-card-copy';p.textContent=value;list.appendChild(p);input.value='';
+          const empty=document.getElementById('addressBookEmpty');if(empty)empty.hidden=true;
+        }
+      });
+      extraContent.addEventListener('change',event=>{
+        if(event.target.id==='settingsNetwork'){try{localStorage.setItem('criprosae-demo-network',event.target.value);}catch(error){}const status=document.getElementById('settingsNetworkStatus');if(status)status.textContent='Выбрана тестовая сеть: '+event.target.value+'. Реальное подключение отсутствует.';}
+      });
       applyTheme();
       settingsScreen.querySelectorAll('[data-setting]').forEach(item => { item.hidden = false; });
 
@@ -959,18 +972,6 @@
         if(event.target.closest('.asset-hide')){hiddenAssets.add(row.dataset.asset);refreshAssets();walletMessage.textContent='Актив скрыт. Его можно вернуть кнопкой «Показать скрытые».';}
       });
       document.getElementById('showHiddenAssets').addEventListener('click',()=>{hiddenAssets.clear();refreshAssets();walletMessage.textContent='Скрытые активы снова отображаются.';});
-      document.getElementById('walletNetwork').addEventListener('change',e=>walletMessage.textContent='Выбрана тестовая сеть: '+e.target.value+'. Реальное подключение отсутствует.');
-      document.getElementById('walletReceive').addEventListener('click',()=>walletMessage.textContent='Демо-адрес: TEST-CRIPRO-0000. Не отправляйте на него активы.');
-      document.getElementById('walletQr').addEventListener('click',()=>walletMessage.textContent='QR-сканер доступен только как макет. Камера не используется; тестовый адрес: TEST-CRIPRO-0000.');
-      document.getElementById('walletContacts').addEventListener('click',()=>walletMessage.textContent='Адресная книга демо: сохранённых тестовых адресов пока нет.');
-      document.getElementById('walletNotifications').addEventListener('click',()=>walletMessage.textContent='Уведомления: история событий будет локальной. Push-уведомления не подключены.');
-      document.getElementById('walletSecurity').addEventListener('click',()=>walletMessage.textContent='Проверка безопасности: реальные ключи и фразы восстановления не создаются и не запрашиваются.');
-      document.getElementById('walletApps').addEventListener('click',()=>walletMessage.textContent='Подключённых приложений нет. Разрешения не выдавались.');
-      document.getElementById('walletBackup').addEventListener('click',()=>{
-        const backup={app:'CriproSae',type:'preferences-only-demo',createdAt:new Date().toISOString(),preferences:JSON.parse(localStorage.getItem('criprosae-preferences')||'{}'),appearance:JSON.parse(localStorage.getItem('criprosae-extra-preferences')||'{}')};
-        const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='criprosae-settings-backup.json';a.click();URL.revokeObjectURL(url);
-        walletMessage.textContent='Экспортированы только настройки. Пароли, ключи и секреты не включены.';
-      });
       refreshAssets();
 
       const root = document.getElementById('command');
