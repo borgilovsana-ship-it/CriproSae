@@ -713,7 +713,10 @@
         preferences = { ...preferenceDefaults };
         refreshPreferences();
         settingsSearch.value = '';
-        const extraDetail = document.getElementById('extraDetail');
+        securityStatus.textContent = 'Настройки сброшены. Остальные данные аккаунта не затронуты.';
+      });
+
+      const extraDetail = document.getElementById('extraDetail');
       const extraTitle = document.getElementById('extraTitle');
       const extraContent = document.getElementById('extraContent');
       const extraStatus = document.getElementById('extraStatus');
@@ -738,8 +741,7 @@
       extraContent.addEventListener('click',event=>{ const t=event.target.closest('[data-theme]'); if(t){ extraPrefs.theme=t.dataset.theme; try{localStorage.setItem('criprosae-extra-preferences',JSON.stringify(extraPrefs));}catch(error){} applyTheme(); showSetting('Внешний вид'); extraStatus.textContent='Тема сохранена на этом устройстве.'; } if(event.target.closest('#inviteInfo')) extraStatus.textContent='Приглашения пока недоступны в демоверсии.'; });
       applyTheme();
       settingsScreen.querySelectorAll('[data-setting]').forEach(item => { item.hidden = false; });
-        securityStatus.textContent = 'Настройки сброшены. Остальные данные аккаунта не затронуты.';
-      });
+
 
       const preferencesDetail = document.getElementById('preferencesDetail');
       const preferencesStatus = document.getElementById('preferencesStatus');
