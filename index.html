@@ -76,6 +76,24 @@
     body.theme-dark .home-quick, body.theme-dark .home-market-card { background:#20232b; color:#f2f3f5; }
     body.theme-dark .home-quick-icon { background:#292d36; }
     body.theme-dark .home-market-row { border-color:#343842; }
+
+    .wallet-panel{padding:15px;border-radius:20px;background:#f1f2f4;color:#252932}
+    .wallet-toolbar{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:12px}
+    .wallet-toolbar input,.wallet-toolbar select,.wallet-net-row select{min-width:0;height:39px;padding:0 10px;border:1px solid #e0e2e6;border-radius:11px;background:#fff;color:#252932;font:500 12px inherit}
+    .wallet-net-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 0 10px;border-bottom:1px solid #e0e2e6;color:#777d87;font-size:11px}
+    .asset-row{display:flex;align-items:center;gap:9px;padding:12px 0;border-bottom:1px solid #e0e2e6}
+    .asset-row:last-child{border-bottom:0}
+    .asset-coin{width:35px;height:35px;display:grid;place-items:center;flex:none;border-radius:50%;background:#fff;font-size:19px}
+    .asset-meta,.asset-value{display:flex;flex-direction:column;gap:3px;min-width:0}
+    .asset-meta{flex:1}.asset-meta strong,.asset-value strong{font-size:12px}.asset-meta small,.asset-value small{color:#777d87;font-size:10px}
+    .asset-value{text-align:right}.asset-star,.asset-hide{border:0;background:transparent;color:#626975;font-size:19px;padding:4px}
+    .asset-star[aria-pressed=true]{color:#b17b00}.asset-row[hidden]{display:none}
+    .wallet-inline-actions{display:flex;gap:8px;margin-top:12px}.wallet-inline-actions button,.wallet-tools button{min-height:39px;padding:0 11px;border:1px solid #e0e2e6;border-radius:11px;background:#fff;color:#252932;font:600 11px inherit}
+    .wallet-message,.wallet-footnote{margin:11px 1px 0;color:#777d87;font-size:11px;line-height:1.45}
+    .nft-demo{display:flex;align-items:center;gap:13px}.nft-art{width:64px;height:64px;display:grid;place-items:center;flex:none;border-radius:15px;background:#dfe3eb;font-size:30px}.nft-demo strong{font-size:13px}.nft-demo p{margin:5px 0 0;color:#777d87;font-size:11px;line-height:1.4}
+    .demo-chart{color:#777d87}.demo-chart svg{width:100%;height:auto;display:block}.wallet-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    body.theme-dark .wallet-panel{background:#20232b;color:#f2f3f5}body.theme-dark .wallet-toolbar input,body.theme-dark .wallet-toolbar select,body.theme-dark .wallet-net-row select,body.theme-dark .asset-coin,body.theme-dark .wallet-inline-actions button,body.theme-dark .wallet-tools button{background:#292d36;border-color:#414653;color:#f2f3f5}body.theme-dark .asset-row,body.theme-dark .wallet-net-row{border-color:#343842}body.theme-dark .nft-art{background:#383e49}
+
     /* Settings screen */
     .settings-screen { position:fixed; z-index:40; inset:0; display:none; flex-direction:column; overflow:hidden; background:#fff; color:#17191d; padding:calc(18px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom)); transform:translateY(0); transition:transform .28s cubic-bezier(.2,.8,.2,1); will-change:transform; }
     body.settings-open .settings-screen { display:flex; }
@@ -462,6 +480,37 @@
       <div class="home-market-row"><span class="home-market-muted">Источник данных</span><span class="home-market-muted">Не подключён</span></div>
       <div class="home-market-row"><span class="home-market-muted">Последнее обновление</span><span class="home-market-muted">Нет данных</span></div>
     </section>
+
+    <div class="home-section-head"><h2>Активы</h2><span>Тестовый кошелёк</span></div>
+    <section class="wallet-panel" aria-label="Тестовые активы">
+      <div class="wallet-toolbar">
+        <input id="assetSearch" type="search" placeholder="Поиск токенов" aria-label="Поиск токенов">
+        <select id="assetSort" aria-label="Сортировка активов"><option value="default">По умолчанию</option><option value="name">По названию</option><option value="value">По стоимости</option></select>
+      </div>
+      <div class="wallet-net-row"><label for="walletNetwork">Тестовая сеть</label><select id="walletNetwork"><option>Solana Devnet</option><option>Ethereum Sepolia</option><option>Polygon Amoy</option></select></div>
+      <div id="assetList" class="asset-list">
+        <div class="asset-row" data-asset="sol" data-name="Solana" data-value="0"><span class="asset-coin">◎</span><span class="asset-meta"><strong>Solana</strong><small>SOL · тестовый актив</small></span><span class="asset-value"><strong>0 SOL</strong><small>$0.00</small></span><button class="asset-star" type="button" aria-label="В избранное" aria-pressed="false">☆</button><button class="asset-hide" type="button" aria-label="Скрыть актив">•••</button></div>
+        <div class="asset-row" data-asset="eth" data-name="Ethereum" data-value="0"><span class="asset-coin">◇</span><span class="asset-meta"><strong>Ethereum</strong><small>ETH · тестовый актив</small></span><span class="asset-value"><strong>0 ETH</strong><small>$0.00</small></span><button class="asset-star" type="button" aria-label="В избранное" aria-pressed="false">☆</button><button class="asset-hide" type="button" aria-label="Скрыть актив">•••</button></div>
+        <div class="asset-row" data-asset="usdc" data-name="USD Coin" data-value="0"><span class="asset-coin">＄</span><span class="asset-meta"><strong>USD Coin</strong><small>USDC · тестовый актив</small></span><span class="asset-value"><strong>0 USDC</strong><small>$0.00</small></span><button class="asset-star" type="button" aria-label="В избранное" aria-pressed="false">☆</button><button class="asset-hide" type="button" aria-label="Скрыть актив">•••</button></div>
+      </div>
+      <div class="wallet-inline-actions"><button type="button" id="showHiddenAssets">Показать скрытые</button><button type="button" id="walletReceive">Получить · демо</button></div>
+      <div id="walletMessage" class="wallet-message" role="status" aria-live="polite">Все активы и значения демонстрационные.</div>
+    </section>
+    <div class="home-section-head"><h2>Коллекции NFT</h2><span>Демо</span></div>
+    <section class="wallet-panel nft-demo"><div class="nft-art">◇</div><div><strong>Тестовая коллекция</strong><p>Здесь будут отображаться ваши NFT. Реальные коллекции не загружаются.</p></div></section>
+    <div class="home-section-head"><h2>График активности</h2><span>Без рыночных данных</span></div>
+    <section class="wallet-panel"><div class="demo-chart"><svg viewBox="0 0 320 76" role="img" aria-label="Декоративный демонстрационный график"><path d="M2 62 L42 55 L78 58 L116 35 L151 43 L190 20 L224 31 L260 13 L318 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 62 L42 55 L78 58 L116 35 L151 43 L190 20 L224 31 L260 13 L318 22 L318 76 L2 76Z" fill="currentColor" opacity=".08"/></svg></div><p class="wallet-footnote">График иллюстративный и не отражает цены или доходность.</p></section>
+    <div class="home-section-head"><h2>Инструменты</h2><span>Локально</span></div>
+    <section class="wallet-panel wallet-tools">
+      <button type="button" id="walletQr">QR-код и адрес</button>
+      <button type="button" id="walletContacts">Адресная книга</button>
+      <button type="button" id="walletNotifications">Уведомления</button>
+      <button type="button" id="walletSecurity">Центр безопасности</button>
+      <button type="button" id="walletApps">Подключённые приложения</button>
+      <button type="button" id="walletBackup">Резервная копия настроек</button>
+    </section>
+    <input id="walletImportFile" type="file" accept="application/json" hidden>
+
     <p class="home-home-status" id="homeStatus" role="status" aria-live="polite">Это демонстрационная главная страница.</p>
   </main>
   <div class="dock-wrap">
@@ -890,6 +939,39 @@
           }
         });
       });
+
+
+      const assetList = document.getElementById('assetList');
+      const walletMessage = document.getElementById('walletMessage');
+      const assetSearch = document.getElementById('assetSearch');
+      const assetSort = document.getElementById('assetSort');
+      const hiddenAssets = new Set();
+      function refreshAssets(){
+        const q=assetSearch.value.trim().toLowerCase();
+        const rows=[...assetList.querySelectorAll('.asset-row')];
+        rows.sort((a,b)=>assetSort.value==='name'?a.dataset.name.localeCompare(b.dataset.name):assetSort.value==='value'?Number(b.dataset.value)-Number(a.dataset.value):0);
+        rows.forEach(row=>{assetList.appendChild(row);row.hidden=hiddenAssets.has(row.dataset.asset)||!((row.dataset.name+' '+row.dataset.asset).toLowerCase().includes(q));});
+      }
+      assetSearch.addEventListener('input',refreshAssets);assetSort.addEventListener('change',refreshAssets);
+      assetList.addEventListener('click',event=>{
+        const row=event.target.closest('.asset-row');if(!row)return;
+        if(event.target.closest('.asset-star')){const b=row.querySelector('.asset-star');const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'★':'☆';walletMessage.textContent=on?'Актив добавлен в избранное.':'Актив удалён из избранного.';}
+        if(event.target.closest('.asset-hide')){hiddenAssets.add(row.dataset.asset);refreshAssets();walletMessage.textContent='Актив скрыт. Его можно вернуть кнопкой «Показать скрытые».';}
+      });
+      document.getElementById('showHiddenAssets').addEventListener('click',()=>{hiddenAssets.clear();refreshAssets();walletMessage.textContent='Скрытые активы снова отображаются.';});
+      document.getElementById('walletNetwork').addEventListener('change',e=>walletMessage.textContent='Выбрана тестовая сеть: '+e.target.value+'. Реальное подключение отсутствует.');
+      document.getElementById('walletReceive').addEventListener('click',()=>walletMessage.textContent='Демо-адрес: TEST-CRIPRO-0000. Не отправляйте на него активы.');
+      document.getElementById('walletQr').addEventListener('click',()=>walletMessage.textContent='QR-сканер доступен только как макет. Камера не используется; тестовый адрес: TEST-CRIPRO-0000.');
+      document.getElementById('walletContacts').addEventListener('click',()=>walletMessage.textContent='Адресная книга демо: сохранённых тестовых адресов пока нет.');
+      document.getElementById('walletNotifications').addEventListener('click',()=>walletMessage.textContent='Уведомления: история событий будет локальной. Push-уведомления не подключены.');
+      document.getElementById('walletSecurity').addEventListener('click',()=>walletMessage.textContent='Проверка безопасности: реальные ключи и фразы восстановления не создаются и не запрашиваются.');
+      document.getElementById('walletApps').addEventListener('click',()=>walletMessage.textContent='Подключённых приложений нет. Разрешения не выдавались.');
+      document.getElementById('walletBackup').addEventListener('click',()=>{
+        const backup={app:'CriproSae',type:'preferences-only-demo',createdAt:new Date().toISOString(),preferences:JSON.parse(localStorage.getItem('criprosae-preferences')||'{}'),appearance:JSON.parse(localStorage.getItem('criprosae-extra-preferences')||'{}')};
+        const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='criprosae-settings-backup.json';a.click();URL.revokeObjectURL(url);
+        walletMessage.textContent='Экспортированы только настройки. Пароли, ключи и секреты не включены.';
+      });
+      refreshAssets();
 
       const root = document.getElementById('command');
       const trigger = document.getElementById('commandTrigger');
