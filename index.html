@@ -52,6 +52,30 @@
     .tab[aria-selected="true"] { color:#fff; }
     .tab:focus-visible,.command-trigger:focus-visible { outline:2px solid #8a8f98; outline-offset:3px; }
 
+    /* Home dashboard */
+    .home-dashboard { width:min(100%,560px); margin:0 auto; padding:calc(82px + env(safe-area-inset-top)) 18px calc(112px + env(safe-area-inset-bottom)); }
+    .home-greeting { margin:0 0 6px; color:var(--muted); font-size:13px; font-weight:550; }
+    .home-heading { margin:0; color:var(--ink); font-size:29px; line-height:1.15; letter-spacing:-.7px; font-weight:800; }
+    .home-balance { margin-top:24px; padding:21px; border-radius:25px; background:#17191d; color:#fff; }
+    .home-balance-top { display:flex; align-items:center; justify-content:space-between; gap:12px; color:#c7cbd2; font-size:12px; }
+    .home-eye { width:34px; height:34px; border:1px solid #444852; border-radius:50%; background:#292d36; color:#fff; font-size:16px; }
+    .home-balance-value { margin:14px 0 5px; font-size:34px; line-height:1.1; font-weight:800; letter-spacing:-1px; }
+    .home-demo-note { margin:0; color:#b8bdc7; font-size:11px; }
+    .home-section-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:24px 2px 12px; }
+    .home-section-head h2 { margin:0; color:var(--ink); font-size:17px; font-weight:750; }
+    .home-section-head span { color:var(--muted); font-size:11px; }
+    .home-quick-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+    .home-quick { min-width:0; min-height:82px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; border:0; border-radius:18px; background:#f1f2f4; color:#252932; font:600 12px inherit; cursor:pointer; }
+    .home-quick-icon { width:31px; height:31px; display:grid; place-items:center; border-radius:11px; background:#fff; font-size:17px; }
+    .home-market-card { padding:16px; border-radius:20px; background:#f1f2f4; color:#252932; }
+    .home-market-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid #e1e3e7; font-size:13px; }
+    .home-market-row:last-child { border-bottom:0; }
+    .home-market-muted { color:#777d87; font-size:11px; }
+    .home-home-status { min-height:16px; margin:10px 3px 0; color:var(--muted); font-size:11px; }
+    body.theme-dark .home-heading, body.theme-dark .home-section-head h2 { color:#f2f3f5; }
+    body.theme-dark .home-quick, body.theme-dark .home-market-card { background:#20232b; color:#f2f3f5; }
+    body.theme-dark .home-quick-icon { background:#292d36; }
+    body.theme-dark .home-market-row { border-color:#343842; }
     /* Settings screen */
     .settings-screen { position:fixed; z-index:40; inset:0; display:none; flex-direction:column; overflow:hidden; background:#fff; color:#17191d; padding:calc(18px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom)); transform:translateY(0); transition:transform .28s cubic-bezier(.2,.8,.2,1); will-change:transform; }
     body.settings-open .settings-screen { display:flex; }
@@ -418,6 +442,28 @@
     <div class="section-scroll" id="sectionContent"></div>
   </section>
 
+  <main class="home-dashboard" id="homeDashboard" aria-label="Главная">
+    <p class="home-greeting">Добро пожаловать в CriproSae</p>
+    <h1 class="home-heading">Главная</h1>
+    <section class="home-balance" aria-label="Демонстрационный баланс">
+      <div class="home-balance-top"><span>Общий баланс</span><button class="home-eye" id="homeBalanceToggle" type="button" aria-label="Скрыть баланс" aria-pressed="false">◉</button></div>
+      <p class="home-balance-value" id="homeBalanceValue">$0.00</p>
+      <p class="home-demo-note">Демонстрационные данные · реальные средства не подключены</p>
+    </section>
+    <div class="home-section-head"><h2>Быстрые действия</h2><span>Демо-режим</span></div>
+    <div class="home-quick-grid">
+      <button class="home-quick" type="button" data-home-action="trade"><span class="home-quick-icon">↗</span><span>Торговля</span></button>
+      <button class="home-quick" type="button" data-home-action="forecast"><span class="home-quick-icon">⌁</span><span>Прогноз</span></button>
+      <button class="home-quick" type="button" data-home-action="history"><span class="home-quick-icon">◷</span><span>История</span></button>
+    </div>
+    <div class="home-section-head"><h2>Обзор рынка</h2><span>Нет подключения</span></div>
+    <section class="home-market-card">
+      <div class="home-market-row"><span>Рыночные данные</span><strong>—</strong></div>
+      <div class="home-market-row"><span class="home-market-muted">Источник данных</span><span class="home-market-muted">Не подключён</span></div>
+      <div class="home-market-row"><span class="home-market-muted">Последнее обновление</span><span class="home-market-muted">Нет данных</span></div>
+    </section>
+    <p class="home-home-status" id="homeStatus" role="status" aria-live="polite">Это демонстрационная главная страница.</p>
+  </main>
   <div class="dock-wrap">
     <nav class="dock" aria-label="CriproSae navigation">
       <div class="tabs" role="tablist" aria-label="Sections">
@@ -818,6 +864,31 @@
           if (match) shown++;
         });
         settingsStatus.textContent = query && !shown ? 'Ничего не найдено' : '';
+      });
+
+      const homeBalanceToggle = document.getElementById('homeBalanceToggle');
+      const homeBalanceValue = document.getElementById('homeBalanceValue');
+      const homeStatus = document.getElementById('homeStatus');
+      let homeBalanceHidden = false;
+      homeBalanceToggle.addEventListener('click', () => {
+        homeBalanceHidden = !homeBalanceHidden;
+        homeBalanceValue.textContent = homeBalanceHidden ? '••••••' : '$0.00';
+        homeBalanceToggle.setAttribute('aria-pressed', String(homeBalanceHidden));
+        homeBalanceToggle.setAttribute('aria-label', homeBalanceHidden ? 'Показать баланс' : 'Скрыть баланс');
+        homeStatus.textContent = homeBalanceHidden ? 'Демонстрационный баланс скрыт.' : 'Демонстрационный баланс показан.';
+      });
+      document.querySelectorAll('[data-home-action]').forEach(button => {
+        button.addEventListener('click', () => {
+          const action = button.dataset.homeAction;
+          if (action === 'history') {
+            const historyButton = document.querySelector('[data-menu="История"]');
+            if (historyButton) historyButton.click();
+          } else {
+            homeStatus.textContent = action === 'trade'
+              ? 'Торговля пока доступна только как отдельный демонстрационный раздел.'
+              : 'Прогнозы пока доступны только как демонстрационный раздел.';
+          }
+        });
       });
 
       const root = document.getElementById('command');
